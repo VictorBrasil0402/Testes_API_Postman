@@ -9162,6 +9162,1158 @@
           ]
         }
       ]
+    },
+    {
+      "name": "userTestesNegativos",
+      "item": [
+        {
+          "name": "Criar usuário com dados inválidos",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var data = [",
+                  "",
+                  "  // ID do usuário inválido",
+                  "",
+                  "  {",
+                  "    id: 'user',",
+                  "    username: \"denilson6281\",",
+                  "    firstName: \"Denilson\",",
+                  "    lastName: \"Almeida\",",
+                  "    email: \"denilson6281@yahoo.com\",",
+                  "    password: \"474839a$\",",
+                  "    phone: \"69993827825\",",
+                  "    userStatus: 0",
+                  "  },",
+                  "",
+                  "  // Status do usuário inválido",
+                  "",
+                  "  {",
+                  "    id: 23,",
+                  "    username: \"denilson6281\",",
+                  "    firstName: \"Denilson\",",
+                  "    lastName: \"Almeida\",",
+                  "    email: \"denilson6281@yahoo.com\",",
+                  "    password: \"474839a$\",",
+                  "    phone: \"69993827825\",",
+                  "    userStatus: \"user\"",
+                  "  }",
+                  "\t",
+                  "];",
+                  "",
+                  "if (pm.environment.get(\"ddt_index\") === undefined || pm.environment.get(\"ddt_index\") === null) {",
+                  "",
+                  "    pm.environment.set(\"ddt_index\", 0);",
+                  "}",
+                  "",
+                  "const index = parseInt(pm.environment.get(\"ddt_index\"));",
+                  "",
+                  "pm.environment.set(\"requestBody\", JSON.stringify(data[index]));",
+                  "",
+                  "pm.environment.set(\"ddt_total\", data.length);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"code\": {",
+                  "        \"type\": \"integer\"",
+                  "      },",
+                  "      \"type\": {",
+                  "        \"type\": \"string\"",
+                  "      },",
+                  "      \"message\": {",
+                  "        \"type\": \"string\"",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"code\", \"type\", \"message\"]",
+                  "};",
+                  "",
+                  "// API retorna status 500 (Internal Server Error) para dados inválidos",
+                  "",
+                  "pm.test(\"Status Code é 500\", function(){",
+                  "",
+                  "\tpm.response.to.have.status(500);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "\tpm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Campos da Resposta com Valores Corretos\", function(){",
+                  "",
+                  "\tpm.expect(responseJSON).to.include({",
+                  "        code: 500,",
+                  "        type: \"unknown\",",
+                  "        message: \"something bad happened\"",
+                  "",
+                  "    });",
+                  "});",
+                  "",
+                  "const index = parseInt(pm.environment.get(\"ddt_index\"));",
+                  "",
+                  "const total = parseInt(pm.environment.get(\"ddt_total\"));",
+                  "",
+                  "if (index + 1 < total) {",
+                  "",
+                  "    pm.environment.set(\"ddt_index\", index + 1);",
+                  "    ",
+                  "    pm.execution.setNextRequest(pm.info.requestName); ",
+                  "",
+                  "} else {",
+                  "",
+                  "    pm.environment.unset(\"ddt_index\");",
+                  "",
+                  "    pm.environment.unset(\"ddt_total\");",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{requestBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "user"
+              ]
+            },
+            "description": "This can only be done by the logged in user."
+          },
+          "response": [
+            {
+              "name": "successful operation",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": 3951,\n  \"username\": \"string\",\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"phone\": \"string\",\n  \"userStatus\": 9115\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/user",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "user"
+                  ]
+                }
+              },
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Criar usuário com dados ausentes",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var data = [",
+                  "\t",
+                  "\t// ID não informado",
+                  "",
+                  "    {",
+                  "\t  username: \"eduardo3123\",",
+                  "\t  firstName: \"Eduardo\",",
+                  "      lastName: \"Garcia\",",
+                  "      email: \"eduardo3123@icloud.com\",",
+                  "      password: \"572839aB\",",
+                  "      phone: \"71947632910\",",
+                  "      userStatus: 0",
+                  "\t},",
+                  "",
+                  "\t// Username não informado",
+                  "    ",
+                  "\t{",
+                  "      id: 693,",
+                  "      firstName: \"Paula\",",
+                  "      lastName: \"Soares\",",
+                  "      email: \"paula_soares99@yahoo.com\",",
+                  "      password: \"103923c@\",",
+                  "      phone: \"41956275723\",",
+                  "      userStatus: 0",
+                  "\t},",
+                  "",
+                  "\t// E-mail não informado",
+                  "",
+                  "\t{",
+                  "      id: 550,",
+                  "      username: \"mariav5792\",",
+                  "      firstName: \"Maria\",",
+                  "      lastName: \"Vieira\",",
+                  "      password: \"a965749*#\",",
+                  "      phone: \"61978264028\",",
+                  "      userStatus: 0",
+                  "\t},",
+                  "",
+                  "\t// Senha não informada",
+                  "",
+                  "\t{",
+                  "      id: 826,",
+                  "      username: \"nicolasr3929_\",",
+                  "      firstName: \"Nicolas\",",
+                  "      lastName: \"Ramos\",",
+                  "      email: \"nicolasramos3929@live.com\",",
+                  "      phone: \"69993827825\",",
+                  "      userStatus: 0\t",
+                  "\t}",
+                  "];",
+                  "",
+                  "if (pm.environment.get(\"ddt_index\") === undefined || pm.environment.get(\"ddt_index\") === null) {",
+                  "",
+                  "    pm.environment.set(\"ddt_index\", 0);",
+                  "}",
+                  "",
+                  "const index = parseInt(pm.environment.get(\"ddt_index\"));",
+                  "",
+                  "pm.environment.set(\"requestBody\", JSON.stringify(data[index]));",
+                  "",
+                  "pm.environment.set(\"ddt_total\", data.length);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"code\": {",
+                  "        \"type\": \"integer\"",
+                  "      },",
+                  "      \"type\": {",
+                  "        \"type\": \"string\"",
+                  "      },",
+                  "      \"message\": {",
+                  "        \"type\": \"string\",",
+                  "        \"pattern\": \"^[0-9]+$\"",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"code\", \"type\", \"message\"]",
+                  "};",
+                  "",
+                  "// API permite criação de usuários com campos principais ausentes, retornando status 200 OK.",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "const index = parseInt(pm.environment.get(\"ddt_index\"));",
+                  "",
+                  "const total = parseInt(pm.environment.get(\"ddt_total\"));",
+                  "",
+                  "if (index + 1 < total) {",
+                  "",
+                  "    pm.environment.set(\"ddt_index\", index + 1);",
+                  "    ",
+                  "    pm.execution.setNextRequest(pm.info.requestName); ",
+                  "",
+                  "} else {",
+                  "",
+                  "    pm.environment.unset(\"ddt_index\");",
+                  "",
+                  "    pm.environment.unset(\"ddt_total\");",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{requestBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "user"
+              ]
+            },
+            "description": "This can only be done by the logged in user."
+          },
+          "response": [
+            {
+              "name": "successful operation",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": 3951,\n  \"username\": \"string\",\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"phone\": \"string\",\n  \"userStatus\": 9115\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/user",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "user"
+                  ]
+                }
+              },
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Buscar usuário inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"code\": {",
+                  "        \"type\": \"integer\"",
+                  "      },",
+                  "      \"type\": {",
+                  "        \"type\": \"string\"",
+                  "      },",
+                  "      \"message\": {",
+                  "        \"type\": \"string\"",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"code\", \"type\", \"message\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 404\", function(){",
+                  "",
+                  "    pm.response.to.have.status(404);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Campos da Resposta com Valores Corretos\", function(){",
+                  "",
+                  "    pm.expect(responseJSON).to.include({",
+                  "        code: 1,",
+                  "        type: \"error\",",
+                  "        message: \"User not found\"",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user/usuario5782a",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "user",
+                "usuario5782a"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "successful operation",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/user/:username",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "user",
+                    ":username"
+                  ],
+                  "variable": [
+                    {
+                      "key": "username",
+                      "value": "string",
+                      "description": "The name that needs to be fetched. Use user1 for testing. "
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 3951,\n  \"username\": \"string\",\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"phone\": \"string\",\n  \"userStatus\": 9115\n}"
+            },
+            {
+              "name": "Invalid username supplied",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/user/:username",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "user",
+                    ":username"
+                  ],
+                  "variable": [
+                    {
+                      "key": "username",
+                      "value": "string",
+                      "description": "The name that needs to be fetched. Use user1 for testing. "
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "User not found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/user/:username",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "user",
+                    ":username"
+                  ],
+                  "variable": [
+                    {
+                      "key": "username",
+                      "value": "string",
+                      "description": "The name that needs to be fetched. Use user1 for testing. "
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Atualizar usuário inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"code\": {",
+                  "        \"type\": \"integer\"",
+                  "      },",
+                  "      \"type\": {",
+                  "        \"type\": \"string\"",
+                  "      },",
+                  "      \"message\": {",
+                  "        \"type\": \"string\",",
+                  "        \"pattern\": \"^[0-9]+$\"",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"code\", \"type\", \"message\"]",
+                  "};",
+                  "",
+                  "// API permite criação implícita de usuário via método PUT quando o recurso não existe.",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Campos da Resposta com Valores Corretos\", function(){",
+                  "",
+                  "\tpm.expect(responseJSON).to.include({",
+                  "        code: 200,",
+                  "        type: \"unknown\",",
+                  "        message: \"3829\"",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 3829,\n  \"username\": \"testuser3829\",\n  \"firstName\": \"test\",\n  \"lastName\": \"user\",\n  \"email\": \"testuser3829@live.com\",\n  \"password\": \"4387821sT\",\n  \"phone\": \"50954729382\",\n  \"userStatus\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/user/usuario_inexistente_3829",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "user",
+                "usuario_inexistente_3829"
+              ]
+            },
+            "description": "This can only be done by the logged in user."
+          },
+          "response": [
+            {
+              "name": "Invalid user supplied",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": 3951,\n  \"username\": \"string\",\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"phone\": \"string\",\n  \"userStatus\": 9115\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/user/:username",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "user",
+                    ":username"
+                  ],
+                  "variable": [
+                    {
+                      "key": "username",
+                      "value": "string",
+                      "description": "name that need to be updated"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "User not found",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": 3951,\n  \"username\": \"string\",\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"phone\": \"string\",\n  \"userStatus\": 9115\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/user/:username",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "user",
+                    ":username"
+                  ],
+                  "variable": [
+                    {
+                      "key": "username",
+                      "value": "string",
+                      "description": "name that need to be updated"
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Atualizar usuário com dados ausentes",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const user = {",
+                  "  id: Number(pm.variables.replaceIn(\"{{$timestamp}}\")),",
+                  "  username: pm.variables.replaceIn(\"{{$randomUserName}}\"),",
+                  "  firstName: pm.variables.replaceIn(\"{{$randomFirstName}}\"),",
+                  "  lastName: pm.variables.replaceIn(\"{{$randomLastName}}\"),",
+                  "  email: pm.variables.replaceIn(\"{{$randomEmail}}\"),",
+                  "  password: pm.variables.replaceIn(\"{{$randomPassword}}\"),",
+                  "  phone: pm.variables.replaceIn(\"{{$randomPhoneNumber}}\"),",
+                  "  userStatus: 0",
+                  "};",
+                  "",
+                  "const createUserRequest = {",
+                  "    method: \"POST\",",
+                  "    url: pm.variables.get(\"baseUrl\") + \"/user\",",
+                  "    header: {",
+                  "        \"Content-Type\": \"application/json\"",
+                  "    },",
+                  "    body: {",
+                  "        mode: \"raw\",",
+                  "        raw: JSON.stringify(user)",
+                  "    }",
+                  "};",
+                  "",
+                  "pm.sendRequest(createUserRequest, (err, res) => {",
+                  "",
+                  "    if (err) {",
+                  "        console.log(err);",
+                  "        return;",
+                  "    }",
+                  "",
+                  "    if (res.code !== 200) {",
+                  "        throw new Error(\"Não foi possível criar o usuário para o teste.\");",
+                  "    }",
+                  "",
+                  "    pm.environment.set(\"nomeUsuario\", user.username);",
+                  "});",
+                  "",
+                  "var data = [",
+                  "",
+                  "\t// ID não informado",
+                  "",
+                  "\t{",
+                  "      username: \"testuser3829\",",
+                  "      firstName: \"test\",",
+                  "      lastName: \"user\",",
+                  "      email: \"testuser3829@live.com\",",
+                  "      password: \"4387821sT\",",
+                  "      phone: \"50954729382\",",
+                  "      userStatus: 2",
+                  "\t},",
+                  "",
+                  "    // Username não informado",
+                  "",
+                  "\t{",
+                  "      id: 3829,",
+                  "      firstName: \"test\",",
+                  "      lastName: \"user\",",
+                  "      email: \"testuser3829@live.com\",",
+                  "      password: \"4387821sT\",",
+                  "      phone: \"32921099283\",",
+                  "      userStatus: 2",
+                  "\t},",
+                  "",
+                  "    // E-mail não informado",
+                  "",
+                  "\t{",
+                  "      id: 3829,",
+                  "      username: \"testuser3829\",",
+                  "      firstName: \"test\",",
+                  "      lastName: \"user\",",
+                  "      password: \"4387821sT\",",
+                  "      phone: \"32921099283\",",
+                  "      userStatus: 2",
+                  "\t},",
+                  "",
+                  "    // Senha não informada",
+                  "",
+                  "\t{",
+                  "      id: 3829,",
+                  "      username: \"testuser3829\",",
+                  "      firstName: \"test\",",
+                  "      lastName: \"user\",",
+                  "      email: \"testuser3829@live.com\",",
+                  "      phone: \"50954729382\",",
+                  "      userStatus: 2",
+                  "\t}",
+                  "];",
+                  "",
+                  "if (pm.environment.get(\"ddt_index\") === undefined || pm.environment.get(\"ddt_index\") === null) {",
+                  "",
+                  "    pm.environment.set(\"ddt_index\", 0);",
+                  "}",
+                  "",
+                  "const index = parseInt(pm.environment.get(\"ddt_index\"));",
+                  "",
+                  "pm.environment.set(\"requestBody\", JSON.stringify(data[index]));",
+                  "",
+                  "pm.environment.set(\"ddt_total\", data.length);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"code\": {",
+                  "        \"type\": \"integer\"",
+                  "      },",
+                  "      \"type\": {",
+                  "        \"type\": \"string\"",
+                  "      },",
+                  "      \"message\": {",
+                  "        \"type\": \"string\",",
+                  "        \"pattern\": \"^[0-9]+$\"",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"code\", \"type\", \"message\"]",
+                  "};",
+                  "",
+                  "// API permite atualizar o usuário com campos principais ausentes, retornando status 200 OK.",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "const index = parseInt(pm.environment.get(\"ddt_index\"));",
+                  "",
+                  "const total = parseInt(pm.environment.get(\"ddt_total\"));",
+                  "",
+                  "if (index + 1 < total) {",
+                  "",
+                  "    pm.environment.set(\"ddt_index\", index + 1);",
+                  "    ",
+                  "    pm.execution.setNextRequest(pm.info.requestName); ",
+                  "",
+                  "} else {",
+                  "",
+                  "    pm.environment.unset(\"ddt_index\");",
+                  "",
+                  "    pm.environment.unset(\"ddt_total\");",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{requestBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/user/{{nomeUsuario}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "user",
+                "{{nomeUsuario}}"
+              ]
+            },
+            "description": "This can only be done by the logged in user."
+          },
+          "response": [
+            {
+              "name": "Invalid user supplied",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": 3951,\n  \"username\": \"string\",\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"phone\": \"string\",\n  \"userStatus\": 9115\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/user/:username",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "user",
+                    ":username"
+                  ],
+                  "variable": [
+                    {
+                      "key": "username",
+                      "value": "string",
+                      "description": "name that need to be updated"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "User not found",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": 3951,\n  \"username\": \"string\",\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"phone\": \"string\",\n  \"userStatus\": 9115\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/user/:username",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "user",
+                    ":username"
+                  ],
+                  "variable": [
+                    {
+                      "key": "username",
+                      "value": "string",
+                      "description": "name that need to be updated"
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Excluir usuário inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status Code é 404\", function(){",
+                  "",
+                  "    pm.response.to.have.status(404);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/user/usuario_inexistente0536",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "user",
+                "usuario_inexistente0536"
+              ]
+            },
+            "description": "This can only be done by the logged in user."
+          },
+          "response": [
+            {
+              "name": "Invalid username supplied",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/user/:username",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "user",
+                    ":username"
+                  ],
+                  "variable": [
+                    {
+                      "key": "username",
+                      "value": "string",
+                      "description": "The name that needs to be deleted"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "User not found",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/user/:username",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "user",
+                    ":username"
+                  ],
+                  "variable": [
+                    {
+                      "key": "username",
+                      "value": "string",
+                      "description": "The name that needs to be deleted"
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        }
+      ]
     }
   ],
   "variable": [

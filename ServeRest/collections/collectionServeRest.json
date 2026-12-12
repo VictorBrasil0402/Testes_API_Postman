@@ -4672,6 +4672,436 @@
           ]
         }
       ]
+    },
+    {
+      "name": "loginTestesNegativos",
+      "item": [
+        {
+          "name": "Realizar login com formato de e-mail inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"email\": {",
+                  "        \"type\": \"string\",",
+                  "        \"const\": \"email deve ser um email válido\"",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"email\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 400\", function(){",
+                  "",
+                  "\tpm.response.to.have.status(400);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "\tpm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "\tpm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@\",\n  \"password\": \"12345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "description": "A duração do token retornado em authorization é de 600 segundos (10 minutos). Caso esteja expirado irá receber status code 401 (Unauthorized).\n"
+          },
+          "response": [
+            {
+              "name": "Login realizado com sucesso",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"fulano@qa.com\",\n  \"password\": \"teste\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Login realizado com sucesso\",\n  \"authorization\": \"Bearer {{json_web_token}}\"\n}"
+            },
+            {
+              "name": "E-mail e/ou senha inválidos",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"fulano@qa.com\",\n  \"password\": \"teste\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Email e/ou senha inválidos\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Realizar login com credenciais inválidas",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const user = {",
+                  "  nome: pm.variables.replaceIn(\"{{$randomFullName}}\"),",
+                  "  email: pm.variables.replaceIn(\"{{$randomEmail}}\"),",
+                  "  password: pm.variables.replaceIn(\"{{$randomPassword}}\"),",
+                  "  administrador: \"true\"",
+                  "};",
+                  "",
+                  "const createUserRequest = {",
+                  "    method: \"POST\",",
+                  "    url: pm.variables.get(\"baseUrl\") + \"/usuarios\",",
+                  "    header: {",
+                  "        \"Content-Type\": \"application/json\"",
+                  "    },",
+                  "    body: {",
+                  "        mode: \"raw\",",
+                  "        raw: JSON.stringify(user)",
+                  "    }",
+                  "};",
+                  "",
+                  "pm.sendRequest(createUserRequest, (err, res) => {",
+                  "",
+                  "    if (err) {",
+                  "        console.log(err);",
+                  "        return;",
+                  "    }",
+                  "",
+                  "    if (res.code !== 201) {",
+                  "        throw new Error(\"Não foi possível criar o usuário para o teste.\");",
+                  "    }",
+                  "});",
+                  "",
+                  "var data = [",
+                  "",
+                  "// E-mail inválido",
+                  "",
+                  "{",
+                  "  email: \"nilo_083@yahoo.com\",",
+                  "  password: user.password",
+                  "},",
+                  "",
+                  "// Senha inválida",
+                  "",
+                  "{",
+                  "  email: user.email,",
+                  "  password: \"cH_w7j9R\"",
+                  "},",
+                  "",
+                  "// E-mail e senha inválidos",
+                  "",
+                  "{",
+                  "  email: \"lidia2721@live.com\",",
+                  "  password: \"s$jbZbgQ\"",
+                  "}",
+                  "",
+                  "];",
+                  "",
+                  "if (pm.environment.get(\"ddt_index\") === undefined || pm.environment.get(\"ddt_index\") === null) {",
+                  "",
+                  "    pm.environment.set(\"ddt_index\", 0);",
+                  "}",
+                  "",
+                  "const index = parseInt(pm.environment.get(\"ddt_index\"));",
+                  "",
+                  "pm.environment.set(\"requestBody\", JSON.stringify(data[index]));",
+                  "",
+                  "pm.environment.set(\"ddt_total\", data.length);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"message\": {",
+                  "        \"type\": \"string\",",
+                  "        \"const\": \"Email e/ou senha inválidos\"",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"message\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 401\", function(){",
+                  "",
+                  "\tpm.response.to.have.status(401);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "\tpm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "\tpm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "const index = parseInt(pm.environment.get(\"ddt_index\"));",
+                  "",
+                  "const total = parseInt(pm.environment.get(\"ddt_total\"));",
+                  "",
+                  "if (index + 1 < total) {",
+                  "",
+                  "    pm.environment.set(\"ddt_index\", index + 1);",
+                  "    ",
+                  "    pm.execution.setNextRequest(pm.info.requestName); ",
+                  "",
+                  "} else {",
+                  "",
+                  "    pm.environment.unset(\"ddt_index\");",
+                  "",
+                  "    pm.environment.unset(\"ddt_total\");",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{requestBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "description": "A duração do token retornado em authorization é de 600 segundos (10 minutos). Caso esteja expirado irá receber status code 401 (Unauthorized).\n"
+          },
+          "response": [
+            {
+              "name": "Login realizado com sucesso",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"fulano@qa.com\",\n  \"password\": \"teste\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Login realizado com sucesso\",\n  \"authorization\": \"Bearer {{json_web_token}}\"\n}"
+            },
+            {
+              "name": "E-mail e/ou senha inválidos",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"fulano@qa.com\",\n  \"password\": \"teste\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Email e/ou senha inválidos\"\n}"
+            }
+          ]
+        }
+      ]
     }
   ],
   "variable": [

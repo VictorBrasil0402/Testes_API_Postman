@@ -5229,6 +5229,651 @@
           ]
         }
       ]
+    },
+    {
+      "name": "petFiltrosMultiplasTags",
+      "item": [
+        {
+          "name": "Criar pet1",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.info.iteration > 0){",
+                  "    pm.execution.skipRequest();",
+                  "    return;",
+                  "}",
+                  "",
+                  "const randomId = pm.variables.replaceIn('{{$randomInt}}');",
+                  "",
+                  "const randomName = `Pet ${randomId}`;",
+                  "",
+                  "pm.variables.set(\"setupPetId\", randomId);",
+                  "",
+                  "pm.variables.set(\"setupPetName\", randomName);",
+                  "",
+                  "pm.variables.set(\"setupCategoryId\", 1);",
+                  "",
+                  "pm.variables.set(\"setupCategoryName\", \"dog\");",
+                  "",
+                  "pm.variables.set(\"setupTagId\", 1);",
+                  "",
+                  "pm.variables.set(\"setupTagName\", \"vaccinated\");",
+                  "",
+                  "pm.variables.set(\"setupTag2Id\", 2);",
+                  "",
+                  "pm.variables.set(\"setupTag2Name\", \"bathed\");",
+                  "",
+                  "pm.variables.set(\"setupStatus\", \"available\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const requestBody = JSON.parse(pm.request.body.raw);",
+                  "",
+                  "pm.environment.set(\"pet01Id\", responseJSON.id);",
+                  "",
+                  "const schema = {",
+                  "  \"type\": \"object\",",
+                  "  \"properties\": {",
+                  "    \"id\":{",
+                  "      \"type\":\"integer\"",
+                  "    },",
+                  "    \"category\": {",
+                  "      \"type\":\"object\",",
+                  "      \"properties\": {",
+                  "        \"id\": {",
+                  "          \"type\": \"integer\"",
+                  "        },",
+                  "        \"name\": {",
+                  "          \"type\": \"string\"",
+                  "        }",
+                  "      },",
+                  "      \"required\": [\"id\", \"name\"]",
+                  "    },",
+                  "    \"name\": {",
+                  "      \"type\": \"string\"",
+                  "    },",
+                  "    \"photoUrls\": {",
+                  "      \"type\": \"array\",",
+                  "      \"items\": {",
+                  "        \"type\": \"string\"",
+                  "      }",
+                  "    },",
+                  "    \"tags\": {",
+                  "      \"type\": \"array\",",
+                  "      \"items\": {",
+                  "        \"type\": \"object\",",
+                  "        \"properties\": {",
+                  "          \"id\": {",
+                  "            \"type\": \"integer\"",
+                  "          },",
+                  "          \"name\":{",
+                  "            \"type\": \"string\"",
+                  "          }",
+                  "        },",
+                  "        \"required\": [\"id\", \"name\"]",
+                  "      }",
+                  "    },",
+                  "    \"status\": {",
+                  "      \"type\": \"string\",",
+                  "      \"enum\": [\"available\", \"pending\", \"sold\"]",
+                  "    }",
+                  "  },",
+                  "  \"required\": [\"id\", \"category\", \"name\", \"photoUrls\", \"tags\", \"status\"]",
+                  "};",
+                  "",
+                  "// API utiliza status 200 OK para criação de recurso ",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200)",
+                  "    ",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Campos da Resposta com Valores Corretos\", function(){",
+                  "",
+                  "    pm.expect(responseJSON.id).to.eql(requestBody.id);",
+                  "    pm.expect(responseJSON.category.id).to.eql(requestBody.category.id);",
+                  "    pm.expect(responseJSON.category.name).to.eql(requestBody.category.name);",
+                  "    pm.expect(responseJSON.name).to.eql(requestBody.name);",
+                  "    pm.expect(responseJSON.tags[0].id).to.eql(requestBody.tags[0].id);",
+                  "    pm.expect(responseJSON.tags[0].name).to.eql(requestBody.tags[0].name);",
+                  "    pm.expect(responseJSON.tags[1].id).to.eql(requestBody.tags[1].id);",
+                  "    pm.expect(responseJSON.tags[1].name).to.eql(requestBody.tags[1].name);",
+                  "    pm.expect(responseJSON.status).to.eql(requestBody.status);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id\": {{setupPetId}},\r\n  \"name\": \"{{setupPetName}}\",\r\n  \"category\": {\r\n    \"id\": {{setupCategoryId}},\r\n    \"name\": \"{{setupCategoryName}}\"\r\n  },\r\n  \"photoUrls\": [],\r\n  \"tags\": [\r\n    {\r\n      \"id\": {{setupTagId}},\r\n      \"name\": \"{{setupTagName}}\"\r\n    },\r\n    {\r\n      \"id\": {{setupTag2Id}},\r\n      \"name\": \"{{setupTag2Name}}\"\r\n    }\r\n  ],\r\n  \"status\": \"{{setupStatus}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pet",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pet"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Criar pet2",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.info.iteration > 0){",
+                  "    pm.execution.skipRequest();",
+                  "    return;",
+                  "}",
+                  "",
+                  "const randomId = pm.variables.replaceIn('{{$randomInt}}');",
+                  "",
+                  "const randomName = `Pet ${randomId}`;",
+                  "",
+                  "pm.variables.set(\"setupPetId\", randomId);",
+                  "",
+                  "pm.variables.set(\"setupPetName\", randomName);",
+                  "",
+                  "pm.variables.set(\"setupCategoryId\", 2);",
+                  "",
+                  "pm.variables.set(\"setupCategoryName\", \"cat\");",
+                  "",
+                  "pm.variables.set(\"setupTagId\", 1);",
+                  "",
+                  "pm.variables.set(\"setupTagName\", \"vaccinated\");",
+                  "",
+                  "pm.variables.set(\"setupTag2Id\", 2);",
+                  "",
+                  "pm.variables.set(\"setupTag2Name\", \"bathed\");",
+                  "",
+                  "pm.variables.set(\"setupTag3Id\", 3);",
+                  "",
+                  "pm.variables.set(\"setupTag3Name\", \"dewormed\");",
+                  "",
+                  "pm.variables.set(\"setupStatus\", \"available\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const requestBody = JSON.parse(pm.request.body.raw);",
+                  "",
+                  "pm.environment.set(\"pet02Id\", responseJSON.id);",
+                  "",
+                  "const schema = {",
+                  "  \"type\": \"object\",",
+                  "  \"properties\": {",
+                  "    \"id\":{",
+                  "      \"type\":\"integer\"",
+                  "    },",
+                  "    \"category\": {",
+                  "      \"type\":\"object\",",
+                  "      \"properties\": {",
+                  "        \"id\": {",
+                  "          \"type\": \"integer\"",
+                  "        },",
+                  "        \"name\": {",
+                  "          \"type\": \"string\"",
+                  "        }",
+                  "      },",
+                  "      \"required\": [\"id\", \"name\"]",
+                  "    },",
+                  "    \"name\": {",
+                  "      \"type\": \"string\"",
+                  "    },",
+                  "    \"photoUrls\": {",
+                  "      \"type\": \"array\",",
+                  "      \"items\": {",
+                  "        \"type\": \"string\"",
+                  "      }",
+                  "    },",
+                  "    \"tags\": {",
+                  "      \"type\": \"array\",",
+                  "      \"items\": {",
+                  "        \"type\": \"object\",",
+                  "        \"properties\": {",
+                  "          \"id\": {",
+                  "            \"type\": \"integer\"",
+                  "          },",
+                  "          \"name\":{",
+                  "            \"type\": \"string\"",
+                  "          }",
+                  "        },",
+                  "        \"required\": [\"id\", \"name\"]",
+                  "      }",
+                  "    },",
+                  "    \"status\": {",
+                  "      \"type\": \"string\",",
+                  "      \"enum\": [\"available\", \"pending\", \"sold\"]",
+                  "    }",
+                  "  },",
+                  "  \"required\": [\"id\", \"category\", \"name\", \"photoUrls\", \"tags\", \"status\"]",
+                  "};",
+                  "",
+                  "// API utiliza status 200 OK para criação de recurso ",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200)",
+                  "    ",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Campos da Resposta com Valores Corretos\", function(){",
+                  "",
+                  "    pm.expect(responseJSON.id).to.eql(requestBody.id);",
+                  "    pm.expect(responseJSON.category.id).to.eql(requestBody.category.id);",
+                  "    pm.expect(responseJSON.category.name).to.eql(requestBody.category.name);",
+                  "    pm.expect(responseJSON.name).to.eql(requestBody.name);",
+                  "    pm.expect(responseJSON.tags[0].id).to.eql(requestBody.tags[0].id);",
+                  "    pm.expect(responseJSON.tags[0].name).to.eql(requestBody.tags[0].name);",
+                  "    pm.expect(responseJSON.tags[1].id).to.eql(requestBody.tags[1].id);",
+                  "    pm.expect(responseJSON.tags[1].name).to.eql(requestBody.tags[1].name);",
+                  "    pm.expect(responseJSON.tags[2].id).to.eql(requestBody.tags[2].id);",
+                  "    pm.expect(responseJSON.tags[2].name).to.eql(requestBody.tags[2].name);",
+                  "    pm.expect(responseJSON.status).to.eql(requestBody.status);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id\": {{setupPetId}},\r\n  \"name\": \"{{setupPetName}}\",\r\n  \"category\": {\r\n    \"id\": {{setupCategoryId}},\r\n    \"name\": \"{{setupCategoryName}}\"\r\n  },\r\n  \"photoUrls\": [],\r\n  \"tags\": [\r\n    {\r\n      \"id\": {{setupTagId}},\r\n      \"name\": \"{{setupTagName}}\"\r\n    },\r\n    {\r\n      \"id\": {{setupTag2Id}},\r\n      \"name\": \"{{setupTag2Name}}\"\r\n    },\r\n    {\r\n      \"id\": {{setupTag3Id}},\r\n      \"name\": \"{{setupTag3Name}}\"\r\n    }\r\n  ],\r\n  \"status\": \"{{setupStatus}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pet",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pet"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar pets com tags simultâneas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"array\",",
+                  "    \"items\": {",
+                  "      \"type\": \"object\",",
+                  "      \"properties\": {",
+                  "        \"id\": {",
+                  "          \"type\": \"integer\"",
+                  "        },",
+                  "        \"category\": {",
+                  "          \"type\":\"object\",",
+                  "          \"properties\": {",
+                  "            \"id\": {",
+                  "              \"type\": \"integer\"",
+                  "            },",
+                  "            \"name\": {",
+                  "              \"type\": \"string\"",
+                  "            }",
+                  "          },",
+                  "          \"required\": [\"id\", \"name\"]",
+                  "        },",
+                  "        \"name\": {",
+                  "          \"type\": \"string\"",
+                  "        },",
+                  "        \"photoUrls\": {",
+                  "          \"type\": \"array\",",
+                  "          \"items\": {",
+                  "            \"type\": \"string\"",
+                  "          }",
+                  "        },",
+                  "        \"tags\": {",
+                  "          \"type\": \"array\",",
+                  "          \"items\": {",
+                  "            \"type\": \"object\",",
+                  "            \"properties\": {",
+                  "              \"id\": {",
+                  "                \"type\": \"integer\"",
+                  "              },",
+                  "              \"name\": {",
+                  "                \"type\": \"string\"",
+                  "              }",
+                  "            },",
+                  "            \"required\": [\"id\", \"name\"]",
+                  "          }",
+                  "        },",
+                  "        \"status\": {",
+                  "          \"type\": \"string\",",
+                  "          \"enum\": [\"available\", \"pending\", \"sold\"]",
+                  "        }",
+                  "      },",
+                  "      \"required\": [\"id\", \"tags\"]",
+                  "    }",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "\tpm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Lista de Pets Não Está Vazia\", function(){",
+                  "",
+                  "\tpm.expect(responseJSON.length).to.be.above(0);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Pets Cadastrados Apresentam Uma das Tags\", function(){",
+                  "",
+                  "    const petTags = pm.iterationData.get(\"tags\");",
+                  "",
+                  "    responseJSON.forEach(pet => {",
+                  "",
+                  "        const tagResult = pet.tags.map(t => t.name);",
+                  "    ",
+                  "        const hasOneTag = petTags.some(tag => tagResult.includes(tag));",
+                  "",
+                  "        pm.expect(hasOneTag).to.be.true;",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pet/findByTags?tags={{tags}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pet",
+                "findByTags"
+              ],
+              "query": [
+                {
+                  "key": "tags",
+                  "value": "{{tags}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Excluir pet1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"code\": {",
+                  "        \"type\": \"integer\"",
+                  "      },",
+                  "      \"type\": {",
+                  "        \"type\": \"string\"",
+                  "      },",
+                  "      \"message\": {",
+                  "        \"type\": \"string\",",
+                  "        \"pattern\": \"^[0-9]+$\"",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"code\", \"type\", \"message\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Campos da Resposta com Valores Corretos\", function(){",
+                  "",
+                  "    pm.expect(responseJSON).to.include({",
+                  "        code: 200,",
+                  "        type: \"unknown\",",
+                  "        message: String(pm.environment.get(\"pet01Id\"))",
+                  "    });",
+                  "});",
+                  ""
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const isLastIteration = pm.info.iteration === (pm.info.iterationCount - 1);",
+                  "",
+                  "if (!isLastIteration) {",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pet/{{pet01Id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pet",
+                "{{pet01Id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Excluir pet2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"code\": {",
+                  "        \"type\": \"integer\"",
+                  "      },",
+                  "      \"type\": {",
+                  "        \"type\": \"string\"",
+                  "      },",
+                  "      \"message\": {",
+                  "        \"type\": \"string\",",
+                  "        \"pattern\": \"^[0-9]+$\"",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"code\", \"type\", \"message\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Campos da Resposta com Valores Corretos\", function(){",
+                  "",
+                  "    pm.expect(responseJSON).to.include({",
+                  "        code: 200,",
+                  "        type: \"unknown\",",
+                  "        message: String(pm.environment.get(\"pet02Id\"))",
+                  "    });",
+                  "});",
+                  "",
+                  "if (pm.info.iteration === (pm.info.iterationCount - 1)) {",
+                  "    const varsToClean = [",
+                  "        \"pet01Id\",",
+                  "        \"pet02Id\"",
+                  "    ];",
+                  "",
+                  "    varsToClean.forEach((key) => pm.environment.unset(key));",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const isLastIteration = pm.info.iteration === (pm.info.iterationCount - 1);",
+                  "",
+                  "if (!isLastIteration) {",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pet/{{pet02Id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pet",
+                "{{pet02Id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "variable": [

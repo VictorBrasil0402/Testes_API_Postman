@@ -1,0 +1,22 @@
+[
+  {
+    "preco": 100,
+    "quantidade": 4,
+    "precoAtualizado": 120,
+    "quantidadeAtualizada": 6
+ },
+
+ {
+   "preco": 180,
+   "quantidade": 10,
+   "precoAtualizado": 220,
+   "quantidadeAtualizada": 11
+ },
+
+  {
+   "preco": 180,
+   "quantidade": 4,
+   "precoAtualizado": 210,
+   "quantidadeAtualizada": 6
+ }
+]

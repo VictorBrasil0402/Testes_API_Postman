@@ -1,0 +1,25 @@
+[
+  {
+    "queryString": "preco=6.50",
+    "expectedField": "preco",
+    "expectedMessage": "preco deve ser um inteiro"
+  },
+
+  {
+    "queryString": "preco=seis",
+    "expectedField": "preco",
+    "expectedMessage": "preco deve ser um número"
+  },
+
+  {
+    "queryString": "quantidade=4.3",
+    "expectedField": "quantidade",
+    "expectedMessage": "quantidade deve ser um inteiro"
+  },
+
+  {
+    "queryString": "quantidade=quatro",
+    "expectedField": "quantidade",
+    "expectedMessage": "quantidade deve ser um número"
+  }
+]

@@ -6171,6 +6171,1094 @@
           ]
         }
       ]
+    },
+    {
+      "name": "usuariosFiltros",
+      "item": [
+        {
+          "name": "Criar usuário1",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.info.iteration > 0) {",
+                  "    pm.execution.skipRequest();",
+                  "    return;",
+                  "}",
+                  "",
+                  "const randomEmail = pm.variables.replaceIn(\"{{$randomEmail}}\");",
+                  "",
+                  "pm.environment.set(\"randomEmail1\", randomEmail);",
+                  "",
+                  "pm.variables.set(\"setupNome\", \"John Doe\");",
+                  "",
+                  "pm.variables.set(\"setupPassword\", \"769261\");",
+                  "",
+                  "pm.variables.set(\"setupAdmin\", \"true\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "        \"message\": {",
+                  "            \"type\": \"string\",",
+                  "            \"const\": \"Cadastro realizado com sucesso\"",
+                  "        },",
+                  "        \"_id\": {",
+                  "          \"type\": \"string\",",
+                  "          \"minLength\": 16",
+                  "        }",
+                  "    },",
+                  "    \"required\": [\"message\", \"_id\"]",
+                  "};",
+                  "",
+                  "pm.environment.set(\"user1Id\", responseJSON._id);",
+                  "",
+                  "pm.test(\"Status Code é 201\", function(){",
+                  "",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nome\": \"{{setupNome}}\",\r\n  \"email\": \"{{randomEmail1}}\",\r\n  \"password\": \"{{setupPassword}}\",\r\n  \"administrador\": \"{{setupAdmin}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Criar usuário2",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.info.iteration > 0) {",
+                  "    pm.execution.skipRequest();",
+                  "    return;",
+                  "}",
+                  "",
+                  "const randomEmail = pm.variables.replaceIn('{{$randomEmail}}');",
+                  "",
+                  "pm.environment.set(\"randomEmail2\", randomEmail);",
+                  "",
+                  "pm.variables.set(\"setupNome\", \"Joe Blow\");",
+                  "",
+                  "pm.variables.set(\"setupPassword\", \"828351\");",
+                  "",
+                  "pm.variables.set(\"setupAdmin\", \"false\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "        \"message\": {",
+                  "            \"type\": \"string\",",
+                  "            \"const\": \"Cadastro realizado com sucesso\"",
+                  "        },",
+                  "        \"_id\": {",
+                  "          \"type\": \"string\",",
+                  "          \"minLength\": 16",
+                  "        }",
+                  "    },",
+                  "    \"required\": [\"message\", \"_id\"]",
+                  "};",
+                  "",
+                  "pm.environment.set(\"user2Id\", responseJSON._id);",
+                  "",
+                  "pm.test(\"Status Code é 201\", function(){",
+                  "",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nome\": \"{{setupNome}}\",\r\n  \"email\": \"{{randomEmail2}}\",\r\n  \"password\": \"{{setupPassword}}\",\r\n  \"administrador\": \"{{setupAdmin}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Criar usuário3",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.info.iteration > 0) {",
+                  "    pm.execution.skipRequest();",
+                  "    return;",
+                  "}",
+                  "",
+                  "const randomEmail = pm.variables.replaceIn('{{$randomEmail}}');",
+                  "",
+                  "pm.environment.set(\"randomEmail3\", randomEmail);",
+                  "",
+                  "pm.variables.set(\"setupNome\", \"John Doe\");",
+                  "",
+                  "pm.variables.set(\"setupPassword\", \"769261\");",
+                  "",
+                  "pm.variables.set(\"setupAdmin\", \"true\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "        \"message\": {",
+                  "            \"type\": \"string\",",
+                  "            \"const\": \"Cadastro realizado com sucesso\"",
+                  "        },",
+                  "        \"_id\": {",
+                  "          \"type\": \"string\",",
+                  "          \"minLength\": 16",
+                  "        }",
+                  "    },",
+                  "    \"required\": [\"message\", \"_id\"]",
+                  "};",
+                  "",
+                  "pm.environment.set(\"user3Id\", responseJSON._id);",
+                  "",
+                  "pm.test(\"Status Code é 201\", function(){",
+                  "",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nome\": \"{{setupNome}}\",\r\n  \"email\": \"{{randomEmail3}}\",\r\n  \"password\": \"{{setupPassword}}\",\r\n  \"administrador\": \"{{setupAdmin}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar usuários por ID",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const varId = pm.iterationData.get(\"id\");",
+                  "",
+                  "const realId = pm.environment.get(varId);",
+                  "",
+                  "pm.variables.set(\"resolvedUserId\", realId);",
+                  "",
+                  "const varEmail = pm.iterationData.get(\"email\");",
+                  "",
+                  "const realEmail = pm.environment.get(varEmail);",
+                  "",
+                  "pm.variables.set(\"resolvedUserEmail\", realEmail);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "        \"quantidade\": {",
+                  "            \"type\": \"integer\",",
+                  "            \"minimum\": 1",
+                  "        },",
+                  "        \"usuarios\": {",
+                  "            \"type\": \"array\",",
+                  "            \"items\": {",
+                  "                \"type\": \"object\",",
+                  "                \"properties\": {",
+                  "                    \"nome\": {",
+                  "                        \"type\": \"string\"",
+                  "                    },",
+                  "                    \"email\": {",
+                  "                        \"type\": \"string\",",
+                  "                        \"format\": \"email\"",
+                  "                    },",
+                  "                    \"password\": {",
+                  "                        \"type\": \"string\"",
+                  "                    },",
+                  "                    \"administrador\": {",
+                  "                        \"type\": \"string\",",
+                  "                        \"enum\": [\"true\", \"false\"]",
+                  "                    },",
+                  "                    \"_id\": {",
+                  "                        \"type\": \"string\",",
+                  "                        \"minLength\": 16",
+                  "                    }",
+                  "                },",
+                  "                \"required\": [\"nome\", \"email\", \"password\", \"administrador\", \"_id\"]",
+                  "            }",
+                  "        }",
+                  "    },",
+                  "    \"required\": [\"quantidade\", \"usuarios\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "});",
+                  "",
+                  "pm.test(\"Quantidade Corresponde ao Array\", function(){",
+                  "",
+                  "    pm.expect(responseJSON.quantidade).to.eql(responseJSON.usuarios.length);",
+                  "});",
+                  "",
+                  "pm.test(\"Dados do Usuário Correspondem ao Cadastro\", function(){",
+                  "",
+                  "    const expectedName = pm.iterationData.get(\"nome\");",
+                  "",
+                  "    const expectedEmail = pm.variables.get(\"resolvedUserEmail\");",
+                  "",
+                  "    const expectedPassword = pm.iterationData.get(\"password\");",
+                  "",
+                  "    const expectedAdmin = pm.iterationData.get(\"administrador\");",
+                  "",
+                  "    const userId = pm.variables.get(\"resolvedUserId\");",
+                  "",
+                  "    responseJSON.usuarios.forEach((user) => {",
+                  "",
+                  "        pm.expect(user.nome).to.eql(expectedName);",
+                  "        pm.expect(user.email).to.eql(expectedEmail);",
+                  "        pm.expect(user.password).to.eql(expectedPassword);",
+                  "        pm.expect(user.administrador).to.eql(expectedAdmin);",
+                  "        pm.expect(user._id).to.eql(userId);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios?_id={{resolvedUserId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ],
+              "query": [
+                {
+                  "key": "_id",
+                  "value": "{{resolvedUserId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar usuários por nome",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "        \"quantidade\": {",
+                  "            \"type\": \"integer\",",
+                  "            \"minimum\": 1",
+                  "        },",
+                  "        \"usuarios\": {",
+                  "            \"type\": \"array\",",
+                  "            \"items\": {",
+                  "                \"type\": \"object\",",
+                  "                \"properties\": {",
+                  "                    \"nome\": {",
+                  "                        \"type\": \"string\"",
+                  "                    },",
+                  "                    \"email\": {",
+                  "                        \"type\": \"string\",",
+                  "                        \"format\": \"email\"",
+                  "                    },",
+                  "                    \"password\": {",
+                  "                        \"type\": \"string\"",
+                  "                    },",
+                  "                    \"administrador\": {",
+                  "                        \"type\": \"string\",",
+                  "                        \"enum\": [\"true\", \"false\"]",
+                  "                    },",
+                  "                    \"_id\": {",
+                  "                        \"type\": \"string\",",
+                  "                        \"minLength\": 16",
+                  "                    }",
+                  "                },",
+                  "                \"required\": [\"nome\", \"email\", \"password\", \"administrador\", \"_id\"]",
+                  "            }",
+                  "        }",
+                  "    },",
+                  "    \"required\": [\"quantidade\", \"usuarios\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "});",
+                  "",
+                  "pm.test(\"Quantidade Corresponde ao Array\", function(){",
+                  "",
+                  "    pm.expect(responseJSON.quantidade).to.eql(responseJSON.usuarios.length);",
+                  "});",
+                  "",
+                  "pm.test(\"Todos os Usuários Possuem Nome Correto\", function(){",
+                  "",
+                  "    const expectedName = pm.iterationData.get(\"nome\");",
+                  "",
+                  "    responseJSON.usuarios.forEach(user => {",
+                  "        ",
+                  "        pm.expect(user.nome).to.eql(expectedName);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios?nome={{nome}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ],
+              "query": [
+                {
+                  "key": "nome",
+                  "value": "{{nome}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar usuários por e-mail",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const varEmail = pm.iterationData.get(\"email\");",
+                  "",
+                  "const realEmail = pm.environment.get(varEmail);",
+                  "",
+                  "pm.variables.set(\"resolvedUserEmail\", realEmail);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "        \"quantidade\": {",
+                  "            \"type\": \"integer\",",
+                  "            \"minimum\": 1",
+                  "        },",
+                  "        \"usuarios\": {",
+                  "            \"type\": \"array\",",
+                  "            \"items\": {",
+                  "                \"type\": \"object\",",
+                  "                \"properties\": {",
+                  "                    \"nome\": {",
+                  "                        \"type\": \"string\"",
+                  "                    },",
+                  "                    \"email\": {",
+                  "                        \"type\": \"string\",",
+                  "                        \"format\": \"email\"",
+                  "                    },",
+                  "                    \"password\": {",
+                  "                        \"type\": \"string\"",
+                  "                    },",
+                  "                    \"administrador\": {",
+                  "                        \"type\": \"string\",",
+                  "                        \"enum\": [\"true\", \"false\"]",
+                  "                    },",
+                  "                    \"_id\": {",
+                  "                        \"type\": \"string\",",
+                  "                        \"minLength\": 16",
+                  "                    }",
+                  "                },",
+                  "                \"required\": [\"nome\", \"email\", \"password\", \"administrador\", \"_id\"]",
+                  "            }",
+                  "        }",
+                  "    },",
+                  "    \"required\": [\"quantidade\", \"usuarios\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "});",
+                  "",
+                  "pm.test(\"Quantidade Corresponde ao Array\", function(){",
+                  "",
+                  "    pm.expect(responseJSON.quantidade).to.eql(responseJSON.usuarios.length);",
+                  "});",
+                  "",
+                  "pm.test(\"E-mail do Usuário Corresponde ao Cadastro\", function(){",
+                  "",
+                  "    const expectedEmail = pm.variables.get(\"resolvedUserEmail\");",
+                  "",
+                  "    responseJSON.usuarios.forEach(user => {",
+                  "",
+                  "        pm.expect(user.email).to.eql(expectedEmail);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios?email={{resolvedUserEmail}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "{{resolvedUserEmail}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filtrar usuários por administrador",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "        \"quantidade\": {",
+                  "            \"type\": \"integer\",",
+                  "            \"minimum\": 1",
+                  "        },",
+                  "        \"usuarios\": {",
+                  "            \"type\": \"array\",",
+                  "            \"items\": {",
+                  "                \"type\": \"object\",",
+                  "                \"properties\": {",
+                  "                    \"nome\": {",
+                  "                        \"type\": \"string\"",
+                  "                    },",
+                  "                    \"email\": {",
+                  "                        \"type\": \"string\",",
+                  "                        \"format\": \"email\"",
+                  "                    },",
+                  "                    \"password\": {",
+                  "                        \"type\": \"string\"",
+                  "                    },",
+                  "                    \"administrador\": {",
+                  "                        \"type\": \"string\",",
+                  "                        \"enum\": [\"true\", \"false\"]",
+                  "                    },",
+                  "                    \"_id\": {",
+                  "                        \"type\": \"string\",",
+                  "                        \"minLength\": 16",
+                  "                    }",
+                  "                },",
+                  "                \"required\": [\"nome\", \"email\", \"password\", \"administrador\", \"_id\"]",
+                  "            }",
+                  "        }",
+                  "    },",
+                  "    \"required\": [\"quantidade\", \"usuarios\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "});",
+                  "",
+                  "pm.test(\"Quantidade Corresponde ao Array\", function(){",
+                  "",
+                  "    pm.expect(responseJSON.quantidade).to.eql(responseJSON.usuarios.length);",
+                  "});",
+                  "",
+                  "pm.test(\"Todos os Usuários Correspondem ao Filtro de Administrador\", function(){",
+                  "",
+                  "    const expectedAdmin = pm.iterationData.get(\"administrador\");",
+                  "",
+                  "    responseJSON.usuarios.forEach(user => {",
+                  "",
+                  "        pm.expect(user.administrador).to.eql(expectedAdmin);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios?administrador={{administrador}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ],
+              "query": [
+                {
+                  "key": "administrador",
+                  "value": "{{administrador}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar usuários com múltiplos filtros",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "        \"quantidade\": {",
+                  "            \"type\": \"integer\",",
+                  "            \"minimum\": 1",
+                  "        },",
+                  "        \"usuarios\": {",
+                  "            \"type\": \"array\",",
+                  "            \"items\": {",
+                  "                \"type\": \"object\",",
+                  "                \"properties\": {",
+                  "                    \"nome\": {",
+                  "                        \"type\": \"string\"",
+                  "                    },",
+                  "                    \"email\": {",
+                  "                        \"type\": \"string\",",
+                  "                        \"format\": \"email\"",
+                  "                    },",
+                  "                    \"password\": {",
+                  "                        \"type\": \"string\"",
+                  "                    },",
+                  "                    \"administrador\": {",
+                  "                        \"type\": \"string\",",
+                  "                        \"enum\": [\"true\", \"false\"]",
+                  "                    },",
+                  "                    \"_id\": {",
+                  "                        \"type\": \"string\",",
+                  "                        \"minLength\": 16",
+                  "                    }",
+                  "                },",
+                  "                \"required\": [\"nome\", \"email\", \"password\", \"administrador\", \"_id\"]",
+                  "            }",
+                  "        }",
+                  "    },",
+                  "    \"required\": [\"quantidade\", \"usuarios\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "});",
+                  "",
+                  "pm.test(\"Quantidade Corresponde ao Array\", function(){",
+                  "",
+                  "    pm.expect(responseJSON.quantidade).to.eql(responseJSON.usuarios.length);",
+                  "});",
+                  "",
+                  "pm.test(\"Dados do Usuário Correspondem ao Cadastro\", function(){",
+                  "",
+                  "    const expectedName = pm.iterationData.get(\"nome\");",
+                  "",
+                  "    const expectedEmail = pm.variables.get(\"resolvedUserEmail\");",
+                  "",
+                  "    const expectedPassword = pm.iterationData.get(\"password\");",
+                  "",
+                  "    const expectedAdmin = pm.iterationData.get(\"administrador\");",
+                  "",
+                  "    const userId = pm.variables.get(\"resolvedUserId\");",
+                  "",
+                  "    responseJSON.usuarios.forEach((user) => {",
+                  "",
+                  "        pm.expect(user.nome).to.eql(expectedName);",
+                  "        pm.expect(user.email).to.eql(expectedEmail);",
+                  "        pm.expect(user.password).to.eql(expectedPassword);",
+                  "        pm.expect(user.administrador).to.eql(expectedAdmin);",
+                  "        pm.expect(user._id).to.eql(userId);",
+                  "    });",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const varId = pm.iterationData.get(\"id\");",
+                  "",
+                  "const realId = pm.environment.get(varId);",
+                  "",
+                  "pm.variables.set(\"resolvedUserId\", realId);",
+                  "",
+                  "const varEmail = pm.iterationData.get(\"email\");",
+                  "",
+                  "const realEmail = pm.environment.get(varEmail);",
+                  "",
+                  "pm.variables.set(\"resolvedUserEmail\", realEmail);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios?nome={{nome}}&email={{resolvedUserEmail}}&administrador={{administrador}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ],
+              "query": [
+                {
+                  "key": "nome",
+                  "value": "{{nome}}"
+                },
+                {
+                  "key": "email",
+                  "value": "{{resolvedUserEmail}}"
+                },
+                {
+                  "key": "administrador",
+                  "value": "{{administrador}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Excluir usuário1",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const isLastIteration = pm.info.iteration === (pm.info.iterationCount - 1);",
+                  "",
+                  "if (!isLastIteration) {",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "        \"message\": {",
+                  "            \"type\": \"string\",",
+                  "            \"const\": \"Registro excluído com sucesso\"",
+                  "        }",
+                  "    },",
+                  "    \"required\": [\"message\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{user1Id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{user1Id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Excluir usuário2",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const isLastIteration = pm.info.iteration === (pm.info.iterationCount - 1);",
+                  "",
+                  "if (!isLastIteration) {",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "        \"message\": {",
+                  "            \"type\": \"string\",",
+                  "            \"const\": \"Registro excluído com sucesso\"",
+                  "        }",
+                  "    },",
+                  "    \"required\": [\"message\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{user2Id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{user2Id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Excluir usuário3",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const isLastIteration = pm.info.iteration === (pm.info.iterationCount - 1);",
+                  "",
+                  "if (!isLastIteration) {",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "        \"message\": {",
+                  "            \"type\": \"string\",",
+                  "            \"const\": \"Registro excluído com sucesso\"",
+                  "        }",
+                  "    },",
+                  "    \"required\": [\"message\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "});",
+                  "",
+                  "if (pm.info.iteration === (pm.info.iterationCount - 1)) {",
+                  "    const varsToClean = [",
+                  "        \"user1Id\",",
+                  "        \"user2Id\",",
+                  "        \"user3Id\",",
+                  "        \"randomEmail1\",",
+                  "        \"randomEmail2\",",
+                  "        \"randomEmail3\"",
+                  "    ];",
+                  "",
+                  "    varsToClean.forEach((key) => pm.environment.unset(key));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{user3Id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{user3Id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "variable": [

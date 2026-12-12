@@ -1,0 +1,5113 @@
+{
+  "info": {
+    "_postman_id": "086bfe38-194b-4acc-9a9c-85b528814dbe",
+    "name": "ServeRest",
+    "description": "info.description\n\nContact Support:\n Name: Paulo Gonçalves",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53426684",
+    "_collection_link": "https://go.postman.co/collection/53426684-086bfe38-194b-4acc-9a9c-85b528814dbe?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "login",
+      "item": [
+        {
+          "name": "paths.login.post.summary",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"fulano@qa.com\",\n  \"password\": \"teste\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "description": "paths.login.post.description"
+          },
+          "response": [
+            {
+              "name": "paths.login.post.responses.200.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"fulano@qa.com\",\n  \"password\": \"teste\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Login realizado com sucesso\",\n  \"authorization\": \"Bearer \"\n}"
+            },
+            {
+              "name": "paths.login.post.responses.400.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"fulano@qa.com\",\n  \"password\": \"teste\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"email\": \"email é obrigatório\",\n  \"password\": \"password é obrigatório\"\n}"
+            },
+            {
+              "name": "paths.login.post.responses.401.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"fulano@qa.com\",\n  \"password\": \"teste\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Email e/ou senha inválidos\"\n}"
+            },
+            {
+              "name": "components.responses.CorpoGrandeDemais.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"fulano@qa.com\",\n  \"password\": \"teste\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                }
+              },
+              "status": "Request Entity Too Large",
+              "code": 413,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Payload too large\"\n}"
+            },
+            {
+              "name": "components.responses.CorpoNaoSuportado.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"fulano@qa.com\",\n  \"password\": \"teste\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                }
+              },
+              "status": "Unsupported Media Type",
+              "code": 415,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Unsupported charset\",\n  \"charset\": \"latin9\"\n}"
+            },
+            {
+              "name": "components.responses.LimiteDeRequisicoes.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"fulano@qa.com\",\n  \"password\": \"teste\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "components.responses.LimiteDeRequisicoes.headers.Retry-After.description",
+                    "type": "text/plain"
+                  },
+                  "key": "Retry-After",
+                  "value": "30"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Este IP passou de 300 requisições em 30 segundos. Teste de carga no ServeRest online atrapalha o estudo de outras pessoas: rode o ServeRest na sua máquina com npx serverest, sem limite, e acompanhe o servidor em http://localhost:3000/status. Aguarde o tempo do header Retry-After. Leia a documentação: https://github.com/ServeRest/ServeRest#teste-de-carga\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "usuarios",
+      "item": [
+        {
+          "name": "{_id}",
+          "item": [
+            {
+              "name": "paths.usuariosById.get.summary",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios/:_id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "usuarios",
+                    ":_id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "_id",
+                      "value": "0uxuPY0cbmQhpEz1",
+                      "description": "paths.usuariosById.parameters._id.description"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "paths.usuariosById.get.responses.200.description",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/usuarios/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "usuarios",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "0uxuPY0cbmQhpEz1",
+                          "description": "paths.usuariosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"nome\": \"Fulano da Silva\",\n  \"email\": \"beltrano@qa.com.br\",\n  \"password\": \"teste\",\n  \"administrador\": \"true\",\n  \"_id\": \"0uxuPY0cbmQhpEz1\"\n}"
+                },
+                {
+                  "name": "paths.usuariosById.get.responses.400.description",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/usuarios/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "usuarios",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "0uxuPY0cbmQhpEz1",
+                          "description": "paths.usuariosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Usuário não encontrado\"\n}"
+                },
+                {
+                  "name": "components.responses.LimiteDeRequisicoes.description",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/usuarios/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "usuarios",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "0uxuPY0cbmQhpEz1",
+                          "description": "paths.usuariosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Too Many Requests",
+                  "code": 429,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "components.responses.LimiteDeRequisicoes.headers.Retry-After.description",
+                        "type": "text/plain"
+                      },
+                      "key": "Retry-After",
+                      "value": "30"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Este IP passou de 300 requisições em 30 segundos. Teste de carga no ServeRest online atrapalha o estudo de outras pessoas: rode o ServeRest na sua máquina com npx serverest, sem limite, e acompanhe o servidor em http://localhost:3000/status. Aguarde o tempo do header Retry-After. Leia a documentação: https://github.com/ServeRest/ServeRest#teste-de-carga\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "paths.usuariosById.delete.summary",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios/:_id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "usuarios",
+                    ":_id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "_id",
+                      "value": "0uxuPY0cbmQhpEz1",
+                      "description": "paths.usuariosById.parameters._id.description"
+                    }
+                  ]
+                },
+                "description": "paths.usuariosById.delete.description"
+              },
+              "response": [
+                {
+                  "name": "paths.usuariosById.delete.responses.200.description",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/usuarios/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "usuarios",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "0uxuPY0cbmQhpEz1",
+                          "description": "paths.usuariosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Registro excluído com sucesso | Nenhum registro excluído\"\n}"
+                },
+                {
+                  "name": "paths.usuariosById.delete.responses.400.description",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/usuarios/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "usuarios",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "0uxuPY0cbmQhpEz1",
+                          "description": "paths.usuariosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Não é permitido excluir usuário com carrinho cadastrado\",\n  \"idCarrinho\": \"qbMqntef4iTOwWfg\"\n}"
+                },
+                {
+                  "name": "components.responses.LimiteDeRequisicoes.description",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/usuarios/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "usuarios",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "0uxuPY0cbmQhpEz1",
+                          "description": "paths.usuariosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Too Many Requests",
+                  "code": 429,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "components.responses.LimiteDeRequisicoes.headers.Retry-After.description",
+                        "type": "text/plain"
+                      },
+                      "key": "Retry-After",
+                      "value": "30"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Este IP passou de 300 requisições em 30 segundos. Teste de carga no ServeRest online atrapalha o estudo de outras pessoas: rode o ServeRest na sua máquina com npx serverest, sem limite, e acompanhe o servidor em http://localhost:3000/status. Aguarde o tempo do header Retry-After. Leia a documentação: https://github.com/ServeRest/ServeRest#teste-de-carga\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "paths.usuariosById.put.summary",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nome\": \"Fulano da Silva\",\n  \"email\": \"beltrano@qa.com.br\",\n  \"password\": \"teste\",\n  \"administrador\": \"true\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios/:_id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "usuarios",
+                    ":_id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "_id",
+                      "value": "0uxuPY0cbmQhpEz1",
+                      "description": "paths.usuariosById.parameters._id.description"
+                    }
+                  ]
+                },
+                "description": "paths.usuariosById.put.description"
+              },
+              "response": [
+                {
+                  "name": "paths.usuariosById.put.responses.200.description",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"Fulano da Silva\",\n  \"email\": \"beltrano@qa.com.br\",\n  \"password\": \"teste\",\n  \"administrador\": \"true\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/usuarios/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "usuarios",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "0uxuPY0cbmQhpEz1",
+                          "description": "paths.usuariosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Registro alterado com sucesso\"\n}"
+                },
+                {
+                  "name": "paths.usuariosById.put.responses.201.description",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"Fulano da Silva\",\n  \"email\": \"beltrano@qa.com.br\",\n  \"password\": \"teste\",\n  \"administrador\": \"true\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/usuarios/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "usuarios",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "0uxuPY0cbmQhpEz1",
+                          "description": "paths.usuariosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Cadastro realizado com sucesso\",\n  \"_id\": \"jogfODIlXsqxNFS2\"\n}"
+                },
+                {
+                  "name": "paths.usuariosById.put.responses.400.description",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"Fulano da Silva\",\n  \"email\": \"beltrano@qa.com.br\",\n  \"password\": \"teste\",\n  \"administrador\": \"true\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/usuarios/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "usuarios",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "0uxuPY0cbmQhpEz1",
+                          "description": "paths.usuariosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Este email já está sendo usado\"\n}"
+                },
+                {
+                  "name": "components.responses.CorpoGrandeDemais.description",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"Fulano da Silva\",\n  \"email\": \"beltrano@qa.com.br\",\n  \"password\": \"teste\",\n  \"administrador\": \"true\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/usuarios/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "usuarios",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "0uxuPY0cbmQhpEz1",
+                          "description": "paths.usuariosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Request Entity Too Large",
+                  "code": 413,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Payload too large\"\n}"
+                },
+                {
+                  "name": "components.responses.CorpoNaoSuportado.description",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"Fulano da Silva\",\n  \"email\": \"beltrano@qa.com.br\",\n  \"password\": \"teste\",\n  \"administrador\": \"true\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/usuarios/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "usuarios",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "0uxuPY0cbmQhpEz1",
+                          "description": "paths.usuariosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unsupported Media Type",
+                  "code": 415,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Unsupported charset\",\n  \"charset\": \"latin9\"\n}"
+                },
+                {
+                  "name": "components.responses.LimiteDeRequisicoes.description",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"Fulano da Silva\",\n  \"email\": \"beltrano@qa.com.br\",\n  \"password\": \"teste\",\n  \"administrador\": \"true\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/usuarios/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "usuarios",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "0uxuPY0cbmQhpEz1",
+                          "description": "paths.usuariosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Too Many Requests",
+                  "code": 429,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "components.responses.LimiteDeRequisicoes.headers.Retry-After.description",
+                        "type": "text/plain"
+                      },
+                      "key": "Retry-After",
+                      "value": "30"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Este IP passou de 300 requisições em 30 segundos. Teste de carga no ServeRest online atrapalha o estudo de outras pessoas: rode o ServeRest na sua máquina com npx serverest, sem limite, e acompanhe o servidor em http://localhost:3000/status. Aguarde o tempo do header Retry-After. Leia a documentação: https://github.com/ServeRest/ServeRest#teste-de-carga\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "paths.usuarios.get.summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios?_id=string&nome=string&email=uS5W4KZ672JC@eIjEdgHQhyhcaEBHAmoRgpMRmbziM.jc&password=string&administrador=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ],
+              "query": [
+                {
+                  "key": "_id",
+                  "value": "string"
+                },
+                {
+                  "key": "nome",
+                  "value": "string"
+                },
+                {
+                  "key": "email",
+                  "value": "uS5W4KZ672JC@eIjEdgHQhyhcaEBHAmoRgpMRmbziM.jc"
+                },
+                {
+                  "key": "password",
+                  "value": "string"
+                },
+                {
+                  "key": "administrador",
+                  "value": "false"
+                }
+              ]
+            },
+            "description": "paths.usuarios.get.description"
+          },
+          "response": [
+            {
+              "name": "paths.usuarios.get.responses.200.description",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios?_id=string&nome=string&email=uS5W4KZ672JC@eIjEdgHQhyhcaEBHAmoRgpMRmbziM.jc&password=string&administrador=false",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "usuarios"
+                  ],
+                  "query": [
+                    {
+                      "key": "_id",
+                      "value": "string"
+                    },
+                    {
+                      "key": "nome",
+                      "value": "string"
+                    },
+                    {
+                      "key": "email",
+                      "value": "uS5W4KZ672JC@eIjEdgHQhyhcaEBHAmoRgpMRmbziM.jc"
+                    },
+                    {
+                      "key": "password",
+                      "value": "string"
+                    },
+                    {
+                      "key": "administrador",
+                      "value": "false"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"quantidade\": 1,\n  \"usuarios\": [\n    {\n      \"nome\": \"Fulano da Silva\",\n      \"email\": \"beltrano@qa.com.br\",\n      \"password\": \"teste\",\n      \"administrador\": \"true\",\n      \"_id\": \"0uxuPY0cbmQhpEz1\"\n    },\n    {\n      \"nome\": \"Fulano da Silva\",\n      \"email\": \"beltrano@qa.com.br\",\n      \"password\": \"teste\",\n      \"administrador\": \"true\",\n      \"_id\": \"0uxuPY0cbmQhpEz1\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "paths.usuarios.get.responses.400.description",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios?_id=string&nome=string&email=uS5W4KZ672JC@eIjEdgHQhyhcaEBHAmoRgpMRmbziM.jc&password=string&administrador=false",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "usuarios"
+                  ],
+                  "query": [
+                    {
+                      "key": "_id",
+                      "value": "string"
+                    },
+                    {
+                      "key": "nome",
+                      "value": "string"
+                    },
+                    {
+                      "key": "email",
+                      "value": "uS5W4KZ672JC@eIjEdgHQhyhcaEBHAmoRgpMRmbziM.jc"
+                    },
+                    {
+                      "key": "password",
+                      "value": "string"
+                    },
+                    {
+                      "key": "administrador",
+                      "value": "false"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"email\": \"email deve ser um email válido\"\n}"
+            },
+            {
+              "name": "components.responses.LimiteDeRequisicoes.description",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios?_id=string&nome=string&email=uS5W4KZ672JC@eIjEdgHQhyhcaEBHAmoRgpMRmbziM.jc&password=string&administrador=false",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "usuarios"
+                  ],
+                  "query": [
+                    {
+                      "key": "_id",
+                      "value": "string"
+                    },
+                    {
+                      "key": "nome",
+                      "value": "string"
+                    },
+                    {
+                      "key": "email",
+                      "value": "uS5W4KZ672JC@eIjEdgHQhyhcaEBHAmoRgpMRmbziM.jc"
+                    },
+                    {
+                      "key": "password",
+                      "value": "string"
+                    },
+                    {
+                      "key": "administrador",
+                      "value": "false"
+                    }
+                  ]
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "components.responses.LimiteDeRequisicoes.headers.Retry-After.description",
+                    "type": "text/plain"
+                  },
+                  "key": "Retry-After",
+                  "value": "30"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Este IP passou de 300 requisições em 30 segundos. Teste de carga no ServeRest online atrapalha o estudo de outras pessoas: rode o ServeRest na sua máquina com npx serverest, sem limite, e acompanhe o servidor em http://localhost:3000/status. Aguarde o tempo do header Retry-After. Leia a documentação: https://github.com/ServeRest/ServeRest#teste-de-carga\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "paths.usuarios.post.summary",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Fulano da Silva\",\n  \"email\": \"beltrano@qa.com.br\",\n  \"password\": \"teste\",\n  \"administrador\": \"true\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "description": "paths.usuarios.post.description"
+          },
+          "response": [
+            {
+              "name": "paths.usuarios.post.responses.201.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nome\": \"Fulano da Silva\",\n  \"email\": \"beltrano@qa.com.br\",\n  \"password\": \"teste\",\n  \"administrador\": \"true\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "usuarios"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Cadastro realizado com sucesso\",\n  \"_id\": \"jogfODIlXsqxNFS2\"\n}"
+            },
+            {
+              "name": "paths.usuarios.post.responses.400.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nome\": \"Fulano da Silva\",\n  \"email\": \"beltrano@qa.com.br\",\n  \"password\": \"teste\",\n  \"administrador\": \"true\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "usuarios"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Este email já está sendo usado\"\n}"
+            },
+            {
+              "name": "components.responses.CorpoGrandeDemais.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nome\": \"Fulano da Silva\",\n  \"email\": \"beltrano@qa.com.br\",\n  \"password\": \"teste\",\n  \"administrador\": \"true\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "usuarios"
+                  ]
+                }
+              },
+              "status": "Request Entity Too Large",
+              "code": 413,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Payload too large\"\n}"
+            },
+            {
+              "name": "components.responses.CorpoNaoSuportado.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nome\": \"Fulano da Silva\",\n  \"email\": \"beltrano@qa.com.br\",\n  \"password\": \"teste\",\n  \"administrador\": \"true\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "usuarios"
+                  ]
+                }
+              },
+              "status": "Unsupported Media Type",
+              "code": 415,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Unsupported charset\",\n  \"charset\": \"latin9\"\n}"
+            },
+            {
+              "name": "components.responses.LimiteDeRequisicoes.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nome\": \"Fulano da Silva\",\n  \"email\": \"beltrano@qa.com.br\",\n  \"password\": \"teste\",\n  \"administrador\": \"true\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "usuarios"
+                  ]
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "components.responses.LimiteDeRequisicoes.headers.Retry-After.description",
+                    "type": "text/plain"
+                  },
+                  "key": "Retry-After",
+                  "value": "30"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Este IP passou de 300 requisições em 30 segundos. Teste de carga no ServeRest online atrapalha o estudo de outras pessoas: rode o ServeRest na sua máquina com npx serverest, sem limite, e acompanhe o servidor em http://localhost:3000/status. Aguarde o tempo do header Retry-After. Leia a documentação: https://github.com/ServeRest/ServeRest#teste-de-carga\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "produtos",
+      "item": [
+        {
+          "name": "{_id}",
+          "item": [
+            {
+              "name": "paths.produtosById.get.summary",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/produtos/:_id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "produtos",
+                    ":_id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "_id",
+                      "value": "BeeJh5lz3k6kSIzA",
+                      "description": "paths.produtosById.parameters._id.description"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "paths.produtosById.get.responses.200.description",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/produtos/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "produtos",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "BeeJh5lz3k6kSIzA",
+                          "description": "paths.produtosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"nome\": \"Logitech MX Vertical\",\n  \"preco\": 470,\n  \"descricao\": \"Mouse\",\n  \"quantidade\": 381,\n  \"_id\": \"BeeJh5lz3k6kSIzA\"\n}"
+                },
+                {
+                  "name": "paths.produtosById.get.responses.400.description",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/produtos/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "produtos",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "BeeJh5lz3k6kSIzA",
+                          "description": "paths.produtosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Produto não encontrado\"\n}"
+                },
+                {
+                  "name": "components.responses.LimiteDeRequisicoes.description",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/produtos/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "produtos",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "BeeJh5lz3k6kSIzA",
+                          "description": "paths.produtosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Too Many Requests",
+                  "code": 429,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "components.responses.LimiteDeRequisicoes.headers.Retry-After.description",
+                        "type": "text/plain"
+                      },
+                      "key": "Retry-After",
+                      "value": "30"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Este IP passou de 300 requisições em 30 segundos. Teste de carga no ServeRest online atrapalha o estudo de outras pessoas: rode o ServeRest na sua máquina com npx serverest, sem limite, e acompanhe o servidor em http://localhost:3000/status. Aguarde o tempo do header Retry-After. Leia a documentação: https://github.com/ServeRest/ServeRest#teste-de-carga\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "paths.produtosById.delete.summary",
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "Authorization",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    },
+                    {
+                      "key": "in",
+                      "value": "header",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/produtos/:_id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "produtos",
+                    ":_id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "_id",
+                      "value": "K6leHdftCeOJj8BJ",
+                      "description": "paths.produtosById.parameters._id.description"
+                    }
+                  ]
+                },
+                "description": "paths.produtosById.delete.description"
+              },
+              "response": [
+                {
+                  "name": "paths.produtosById.delete.responses.200.description",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: apikey",
+                        "key": "Authorization",
+                        "value": "<API Key>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/produtos/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "produtos",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "K6leHdftCeOJj8BJ",
+                          "description": "paths.produtosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Registro excluído com sucesso | Nenhum registro excluído\"\n}"
+                },
+                {
+                  "name": "paths.produtosById.delete.responses.400.description",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: apikey",
+                        "key": "Authorization",
+                        "value": "<API Key>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/produtos/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "produtos",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "K6leHdftCeOJj8BJ",
+                          "description": "paths.produtosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Não é permitido excluir produto que faz parte de carrinho\",\n  \"idCarrinho\": [\n    \"qbMqntef4iTOwWfg, yILJY1eaAUC6hyRc\",\n    \"qbMqntef4iTOwWfg, yILJY1eaAUC6hyRc\"\n  ]\n}"
+                },
+                {
+                  "name": "components.responses.TokenInvalido.description",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: apikey",
+                        "key": "Authorization",
+                        "value": "<API Key>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/produtos/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "produtos",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "K6leHdftCeOJj8BJ",
+                          "description": "paths.produtosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Token de acesso ausente, inválido, expirado ou usuário do token não existe mais\"\n}"
+                },
+                {
+                  "name": "components.responses.RotaParaAdministradores.description",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: apikey",
+                        "key": "Authorization",
+                        "value": "<API Key>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/produtos/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "produtos",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "K6leHdftCeOJj8BJ",
+                          "description": "paths.produtosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Rota exclusiva para administradores\"\n}"
+                },
+                {
+                  "name": "components.responses.LimiteDeRequisicoes.description",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: apikey",
+                        "key": "Authorization",
+                        "value": "<API Key>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/produtos/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "produtos",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "K6leHdftCeOJj8BJ",
+                          "description": "paths.produtosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Too Many Requests",
+                  "code": 429,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "components.responses.LimiteDeRequisicoes.headers.Retry-After.description",
+                        "type": "text/plain"
+                      },
+                      "key": "Retry-After",
+                      "value": "30"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Este IP passou de 300 requisições em 30 segundos. Teste de carga no ServeRest online atrapalha o estudo de outras pessoas: rode o ServeRest na sua máquina com npx serverest, sem limite, e acompanhe o servidor em http://localhost:3000/status. Aguarde o tempo do header Retry-After. Leia a documentação: https://github.com/ServeRest/ServeRest#teste-de-carga\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "paths.produtosById.put.summary",
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "Authorization",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    },
+                    {
+                      "key": "in",
+                      "value": "header",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nome\": \"Logitech MX Vertical\",\n  \"preco\": 470,\n  \"descricao\": \"Mouse\",\n  \"quantidade\": 381\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/produtos/:_id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "produtos",
+                    ":_id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "_id",
+                      "value": "K6leHdftCeOJj8BJ",
+                      "description": "paths.produtosById.parameters._id.description"
+                    }
+                  ]
+                },
+                "description": "paths.produtosById.put.description"
+              },
+              "response": [
+                {
+                  "name": "paths.produtosById.put.responses.200.description",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: apikey",
+                        "key": "Authorization",
+                        "value": "<API Key>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"Logitech MX Vertical\",\n  \"preco\": 470,\n  \"descricao\": \"Mouse\",\n  \"quantidade\": 381\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/produtos/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "produtos",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "K6leHdftCeOJj8BJ",
+                          "description": "paths.produtosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Registro alterado com sucesso\"\n}"
+                },
+                {
+                  "name": "paths.produtosById.put.responses.201.description",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: apikey",
+                        "key": "Authorization",
+                        "value": "<API Key>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"Logitech MX Vertical\",\n  \"preco\": 470,\n  \"descricao\": \"Mouse\",\n  \"quantidade\": 381\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/produtos/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "produtos",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "K6leHdftCeOJj8BJ",
+                          "description": "paths.produtosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Cadastro realizado com sucesso\",\n  \"_id\": \"jogfODIlXsqxNFS2\"\n}"
+                },
+                {
+                  "name": "paths.produtosById.put.responses.400.description",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: apikey",
+                        "key": "Authorization",
+                        "value": "<API Key>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"Logitech MX Vertical\",\n  \"preco\": 470,\n  \"descricao\": \"Mouse\",\n  \"quantidade\": 381\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/produtos/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "produtos",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "K6leHdftCeOJj8BJ",
+                          "description": "paths.produtosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Já existe produto com esse nome\"\n}"
+                },
+                {
+                  "name": "components.responses.TokenInvalido.description",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: apikey",
+                        "key": "Authorization",
+                        "value": "<API Key>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"Logitech MX Vertical\",\n  \"preco\": 470,\n  \"descricao\": \"Mouse\",\n  \"quantidade\": 381\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/produtos/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "produtos",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "K6leHdftCeOJj8BJ",
+                          "description": "paths.produtosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Token de acesso ausente, inválido, expirado ou usuário do token não existe mais\"\n}"
+                },
+                {
+                  "name": "components.responses.RotaParaAdministradores.description",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: apikey",
+                        "key": "Authorization",
+                        "value": "<API Key>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"Logitech MX Vertical\",\n  \"preco\": 470,\n  \"descricao\": \"Mouse\",\n  \"quantidade\": 381\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/produtos/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "produtos",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "K6leHdftCeOJj8BJ",
+                          "description": "paths.produtosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Rota exclusiva para administradores\"\n}"
+                },
+                {
+                  "name": "components.responses.CorpoGrandeDemais.description",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: apikey",
+                        "key": "Authorization",
+                        "value": "<API Key>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"Logitech MX Vertical\",\n  \"preco\": 470,\n  \"descricao\": \"Mouse\",\n  \"quantidade\": 381\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/produtos/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "produtos",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "K6leHdftCeOJj8BJ",
+                          "description": "paths.produtosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Request Entity Too Large",
+                  "code": 413,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Payload too large\"\n}"
+                },
+                {
+                  "name": "components.responses.CorpoNaoSuportado.description",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: apikey",
+                        "key": "Authorization",
+                        "value": "<API Key>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"Logitech MX Vertical\",\n  \"preco\": 470,\n  \"descricao\": \"Mouse\",\n  \"quantidade\": 381\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/produtos/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "produtos",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "K6leHdftCeOJj8BJ",
+                          "description": "paths.produtosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unsupported Media Type",
+                  "code": 415,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Unsupported charset\",\n  \"charset\": \"latin9\"\n}"
+                },
+                {
+                  "name": "components.responses.LimiteDeRequisicoes.description",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: apikey",
+                        "key": "Authorization",
+                        "value": "<API Key>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"Logitech MX Vertical\",\n  \"preco\": 470,\n  \"descricao\": \"Mouse\",\n  \"quantidade\": 381\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/produtos/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "produtos",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "K6leHdftCeOJj8BJ",
+                          "description": "paths.produtosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Too Many Requests",
+                  "code": 429,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "components.responses.LimiteDeRequisicoes.headers.Retry-After.description",
+                        "type": "text/plain"
+                      },
+                      "key": "Retry-After",
+                      "value": "30"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Este IP passou de 300 requisições em 30 segundos. Teste de carga no ServeRest online atrapalha o estudo de outras pessoas: rode o ServeRest na sua máquina com npx serverest, sem limite, e acompanhe o servidor em http://localhost:3000/status. Aguarde o tempo do header Retry-After. Leia a documentação: https://github.com/ServeRest/ServeRest#teste-de-carga\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "paths.produtos.get.summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/produtos?_id=string&nome=string&preco=470&descricao=string&quantidade=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos"
+              ],
+              "query": [
+                {
+                  "key": "_id",
+                  "value": "string"
+                },
+                {
+                  "key": "nome",
+                  "value": "string"
+                },
+                {
+                  "key": "preco",
+                  "value": "470",
+                  "description": "components.parameters.preco.description"
+                },
+                {
+                  "key": "descricao",
+                  "value": "string"
+                },
+                {
+                  "key": "quantidade",
+                  "value": "0",
+                  "description": "components.parameters.quantidade.description"
+                }
+              ]
+            },
+            "description": "paths.produtos.get.description"
+          },
+          "response": [
+            {
+              "name": "paths.produtos.get.responses.200.description",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/produtos?_id=string&nome=string&preco=470&descricao=string&quantidade=0",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "produtos"
+                  ],
+                  "query": [
+                    {
+                      "key": "_id",
+                      "value": "string"
+                    },
+                    {
+                      "key": "nome",
+                      "value": "string"
+                    },
+                    {
+                      "description": "components.parameters.preco.description",
+                      "key": "preco",
+                      "value": "470"
+                    },
+                    {
+                      "key": "descricao",
+                      "value": "string"
+                    },
+                    {
+                      "description": "components.parameters.quantidade.description",
+                      "key": "quantidade",
+                      "value": "0"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"quantidade\": 2,\n  \"produtos\": [\n    {\n      \"nome\": \"Logitech MX Vertical\",\n      \"preco\": 470,\n      \"descricao\": \"Mouse\",\n      \"quantidade\": 381,\n      \"_id\": \"BeeJh5lz3k6kSIzA\"\n    },\n    {\n      \"nome\": \"Samsung 60 polegadas\",\n      \"preco\": 5240,\n      \"descricao\": \"TV\",\n      \"quantidade\": 49977,\n      \"_id\": \"K6leHdftCeOJj8BJ\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "paths.produtos.get.responses.400.description",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/produtos?_id=string&nome=string&preco=470&descricao=string&quantidade=0",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "produtos"
+                  ],
+                  "query": [
+                    {
+                      "key": "_id",
+                      "value": "string"
+                    },
+                    {
+                      "key": "nome",
+                      "value": "string"
+                    },
+                    {
+                      "description": "components.parameters.preco.description",
+                      "key": "preco",
+                      "value": "470"
+                    },
+                    {
+                      "key": "descricao",
+                      "value": "string"
+                    },
+                    {
+                      "description": "components.parameters.quantidade.description",
+                      "key": "quantidade",
+                      "value": "0"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"preco\": \"preco deve ser um número\"\n}"
+            },
+            {
+              "name": "components.responses.LimiteDeRequisicoes.description",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/produtos?_id=string&nome=string&preco=470&descricao=string&quantidade=0",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "produtos"
+                  ],
+                  "query": [
+                    {
+                      "key": "_id",
+                      "value": "string"
+                    },
+                    {
+                      "key": "nome",
+                      "value": "string"
+                    },
+                    {
+                      "description": "components.parameters.preco.description",
+                      "key": "preco",
+                      "value": "470"
+                    },
+                    {
+                      "key": "descricao",
+                      "value": "string"
+                    },
+                    {
+                      "description": "components.parameters.quantidade.description",
+                      "key": "quantidade",
+                      "value": "0"
+                    }
+                  ]
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "components.responses.LimiteDeRequisicoes.headers.Retry-After.description",
+                    "type": "text/plain"
+                  },
+                  "key": "Retry-After",
+                  "value": "30"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Este IP passou de 300 requisições em 30 segundos. Teste de carga no ServeRest online atrapalha o estudo de outras pessoas: rode o ServeRest na sua máquina com npx serverest, sem limite, e acompanhe o servidor em http://localhost:3000/status. Aguarde o tempo do header Retry-After. Leia a documentação: https://github.com/ServeRest/ServeRest#teste-de-carga\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "paths.produtos.post.summary",
+          "request": {
+            "auth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "key",
+                  "value": "Authorization",
+                  "type": "string"
+                },
+                {
+                  "key": "value",
+                  "value": "{{apiKey}}",
+                  "type": "string"
+                },
+                {
+                  "key": "in",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Logitech MX Vertical\",\n  \"preco\": 470,\n  \"descricao\": \"Mouse\",\n  \"quantidade\": 381\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/produtos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos"
+              ]
+            },
+            "description": "paths.produtos.post.description"
+          },
+          "response": [
+            {
+              "name": "paths.produtos.post.responses.201.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: apikey",
+                    "key": "Authorization",
+                    "value": "<API Key>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nome\": \"Logitech MX Vertical\",\n  \"preco\": 470,\n  \"descricao\": \"Mouse\",\n  \"quantidade\": 381\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/produtos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "produtos"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Cadastro realizado com sucesso\",\n  \"_id\": \"jogfODIlXsqxNFS2\"\n}"
+            },
+            {
+              "name": "paths.produtos.post.responses.400.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: apikey",
+                    "key": "Authorization",
+                    "value": "<API Key>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nome\": \"Logitech MX Vertical\",\n  \"preco\": 470,\n  \"descricao\": \"Mouse\",\n  \"quantidade\": 381\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/produtos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "produtos"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Já existe produto com esse nome\"\n}"
+            },
+            {
+              "name": "components.responses.TokenInvalido.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: apikey",
+                    "key": "Authorization",
+                    "value": "<API Key>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nome\": \"Logitech MX Vertical\",\n  \"preco\": 470,\n  \"descricao\": \"Mouse\",\n  \"quantidade\": 381\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/produtos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "produtos"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Token de acesso ausente, inválido, expirado ou usuário do token não existe mais\"\n}"
+            },
+            {
+              "name": "components.responses.RotaParaAdministradores.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: apikey",
+                    "key": "Authorization",
+                    "value": "<API Key>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nome\": \"Logitech MX Vertical\",\n  \"preco\": 470,\n  \"descricao\": \"Mouse\",\n  \"quantidade\": 381\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/produtos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "produtos"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Rota exclusiva para administradores\"\n}"
+            },
+            {
+              "name": "components.responses.CorpoGrandeDemais.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: apikey",
+                    "key": "Authorization",
+                    "value": "<API Key>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nome\": \"Logitech MX Vertical\",\n  \"preco\": 470,\n  \"descricao\": \"Mouse\",\n  \"quantidade\": 381\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/produtos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "produtos"
+                  ]
+                }
+              },
+              "status": "Request Entity Too Large",
+              "code": 413,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Payload too large\"\n}"
+            },
+            {
+              "name": "components.responses.CorpoNaoSuportado.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: apikey",
+                    "key": "Authorization",
+                    "value": "<API Key>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nome\": \"Logitech MX Vertical\",\n  \"preco\": 470,\n  \"descricao\": \"Mouse\",\n  \"quantidade\": 381\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/produtos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "produtos"
+                  ]
+                }
+              },
+              "status": "Unsupported Media Type",
+              "code": 415,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Unsupported charset\",\n  \"charset\": \"latin9\"\n}"
+            },
+            {
+              "name": "components.responses.LimiteDeRequisicoes.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: apikey",
+                    "key": "Authorization",
+                    "value": "<API Key>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nome\": \"Logitech MX Vertical\",\n  \"preco\": 470,\n  \"descricao\": \"Mouse\",\n  \"quantidade\": 381\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/produtos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "produtos"
+                  ]
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "components.responses.LimiteDeRequisicoes.headers.Retry-After.description",
+                    "type": "text/plain"
+                  },
+                  "key": "Retry-After",
+                  "value": "30"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Este IP passou de 300 requisições em 30 segundos. Teste de carga no ServeRest online atrapalha o estudo de outras pessoas: rode o ServeRest na sua máquina com npx serverest, sem limite, e acompanhe o servidor em http://localhost:3000/status. Aguarde o tempo do header Retry-After. Leia a documentação: https://github.com/ServeRest/ServeRest#teste-de-carga\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "carrinhos",
+      "item": [
+        {
+          "name": "{_id}",
+          "item": [
+            {
+              "name": "paths.carrinhosById.get.summary",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/carrinhos/:_id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "carrinhos",
+                    ":_id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "_id",
+                      "value": "qbMqntef4iTOwWfg",
+                      "description": "paths.carrinhosById.parameters._id.description"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "paths.carrinhosById.get.responses.200.description",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/carrinhos/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "carrinhos",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "qbMqntef4iTOwWfg",
+                          "description": "paths.carrinhosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"produtos\": [\n    {\n      \"idProduto\": \"string\",\n      \"quantidade\": 2407,\n      \"precoUnitario\": 9796\n    },\n    {\n      \"idProduto\": \"string\",\n      \"quantidade\": 684,\n      \"precoUnitario\": 9164\n    }\n  ],\n  \"precoTotal\": 6180,\n  \"quantidadeTotal\": 3,\n  \"idUsuario\": \"0uxuPY0cbmQhpEz1\",\n  \"_id\": \"qbMqntef4iTOwWfg\"\n}"
+                },
+                {
+                  "name": "paths.carrinhosById.get.responses.400.description",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/carrinhos/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "carrinhos",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "qbMqntef4iTOwWfg",
+                          "description": "paths.carrinhosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Carrinho não encontrado\"\n}"
+                },
+                {
+                  "name": "components.responses.LimiteDeRequisicoes.description",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/carrinhos/:_id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "carrinhos",
+                        ":_id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "_id",
+                          "value": "qbMqntef4iTOwWfg",
+                          "description": "paths.carrinhosById.parameters._id.description"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Too Many Requests",
+                  "code": 429,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "components.responses.LimiteDeRequisicoes.headers.Retry-After.description",
+                        "type": "text/plain"
+                      },
+                      "key": "Retry-After",
+                      "value": "30"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Este IP passou de 300 requisições em 30 segundos. Teste de carga no ServeRest online atrapalha o estudo de outras pessoas: rode o ServeRest na sua máquina com npx serverest, sem limite, e acompanhe o servidor em http://localhost:3000/status. Aguarde o tempo do header Retry-After. Leia a documentação: https://github.com/ServeRest/ServeRest#teste-de-carga\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "concluir-compra",
+          "item": [
+            {
+              "name": "paths.carrinhosConcluirCompra.delete.summary",
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "Authorization",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    },
+                    {
+                      "key": "in",
+                      "value": "header",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/carrinhos/concluir-compra",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "carrinhos",
+                    "concluir-compra"
+                  ]
+                },
+                "description": "paths.carrinhosConcluirCompra.delete.description"
+              },
+              "response": [
+                {
+                  "name": "paths.carrinhosConcluirCompra.delete.responses.200.description",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: apikey",
+                        "key": "Authorization",
+                        "value": "<API Key>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/carrinhos/concluir-compra",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "carrinhos",
+                        "concluir-compra"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Registro excluído com sucesso | Não foi encontrado carrinho para esse usuário\"\n}"
+                },
+                {
+                  "name": "components.responses.TokenInvalido.description",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: apikey",
+                        "key": "Authorization",
+                        "value": "<API Key>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/carrinhos/concluir-compra",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "carrinhos",
+                        "concluir-compra"
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Token de acesso ausente, inválido, expirado ou usuário do token não existe mais\"\n}"
+                },
+                {
+                  "name": "components.responses.LimiteDeRequisicoes.description",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: apikey",
+                        "key": "Authorization",
+                        "value": "<API Key>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/carrinhos/concluir-compra",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "carrinhos",
+                        "concluir-compra"
+                      ]
+                    }
+                  },
+                  "status": "Too Many Requests",
+                  "code": 429,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "components.responses.LimiteDeRequisicoes.headers.Retry-After.description",
+                        "type": "text/plain"
+                      },
+                      "key": "Retry-After",
+                      "value": "30"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Este IP passou de 300 requisições em 30 segundos. Teste de carga no ServeRest online atrapalha o estudo de outras pessoas: rode o ServeRest na sua máquina com npx serverest, sem limite, e acompanhe o servidor em http://localhost:3000/status. Aguarde o tempo do header Retry-After. Leia a documentação: https://github.com/ServeRest/ServeRest#teste-de-carga\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cancelar-compra",
+          "item": [
+            {
+              "name": "paths.carrinhosCancelarCompra.delete.summary",
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "Authorization",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    },
+                    {
+                      "key": "in",
+                      "value": "header",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/carrinhos/cancelar-compra",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "carrinhos",
+                    "cancelar-compra"
+                  ]
+                },
+                "description": "paths.carrinhosCancelarCompra.delete.description"
+              },
+              "response": [
+                {
+                  "name": "paths.carrinhosCancelarCompra.delete.responses.200.description",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: apikey",
+                        "key": "Authorization",
+                        "value": "<API Key>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/carrinhos/cancelar-compra",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "carrinhos",
+                        "cancelar-compra"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Registro excluído com sucesso | Não foi encontrado carrinho para esse usuário\"\n}"
+                },
+                {
+                  "name": "components.responses.TokenInvalido.description",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: apikey",
+                        "key": "Authorization",
+                        "value": "<API Key>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/carrinhos/cancelar-compra",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "carrinhos",
+                        "cancelar-compra"
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Token de acesso ausente, inválido, expirado ou usuário do token não existe mais\"\n}"
+                },
+                {
+                  "name": "components.responses.LimiteDeRequisicoes.description",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: apikey",
+                        "key": "Authorization",
+                        "value": "<API Key>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/carrinhos/cancelar-compra",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "carrinhos",
+                        "cancelar-compra"
+                      ]
+                    }
+                  },
+                  "status": "Too Many Requests",
+                  "code": 429,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "components.responses.LimiteDeRequisicoes.headers.Retry-After.description",
+                        "type": "text/plain"
+                      },
+                      "key": "Retry-After",
+                      "value": "30"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Este IP passou de 300 requisições em 30 segundos. Teste de carga no ServeRest online atrapalha o estudo de outras pessoas: rode o ServeRest na sua máquina com npx serverest, sem limite, e acompanhe o servidor em http://localhost:3000/status. Aguarde o tempo do header Retry-After. Leia a documentação: https://github.com/ServeRest/ServeRest#teste-de-carga\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "paths.carrinhos.get.summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/carrinhos?_id=string&precoTotal=1300&quantidadeTotal=2&idUsuario=string",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carrinhos"
+              ],
+              "query": [
+                {
+                  "key": "_id",
+                  "value": "string"
+                },
+                {
+                  "key": "precoTotal",
+                  "value": "1300",
+                  "description": "components.parameters.precoTotal.description"
+                },
+                {
+                  "key": "quantidadeTotal",
+                  "value": "2",
+                  "description": "components.parameters.quantidadeTotal.description"
+                },
+                {
+                  "key": "idUsuario",
+                  "value": "string"
+                }
+              ]
+            },
+            "description": "paths.carrinhos.get.description"
+          },
+          "response": [
+            {
+              "name": "paths.carrinhos.get.responses.200.description",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/carrinhos?_id=string&precoTotal=1300&quantidadeTotal=2&idUsuario=string",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "carrinhos"
+                  ],
+                  "query": [
+                    {
+                      "key": "_id",
+                      "value": "string"
+                    },
+                    {
+                      "description": "components.parameters.precoTotal.description",
+                      "key": "precoTotal",
+                      "value": "1300"
+                    },
+                    {
+                      "description": "components.parameters.quantidadeTotal.description",
+                      "key": "quantidadeTotal",
+                      "value": "2"
+                    },
+                    {
+                      "key": "idUsuario",
+                      "value": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"quantidade\": 1,\n  \"carrinhos\": [\n    {\n      \"produtos\": [\n        {\n          \"idProduto\": \"string\",\n          \"quantidade\": 4558,\n          \"precoUnitario\": 2347\n        },\n        {\n          \"idProduto\": \"string\",\n          \"quantidade\": 7333,\n          \"precoUnitario\": 6726\n        }\n      ],\n      \"precoTotal\": 10950,\n      \"quantidadeTotal\": 3,\n      \"idUsuario\": \"0uxuPY0cbmQhpEz1\",\n      \"_id\": \"aFOUqntef4iaOwWfg\"\n    },\n    {\n      \"produtos\": [\n        {\n          \"idProduto\": \"string\",\n          \"quantidade\": 4110,\n          \"precoUnitario\": 1959\n        },\n        {\n          \"idProduto\": \"string\",\n          \"quantidade\": 971,\n          \"precoUnitario\": 6739\n        }\n      ],\n      \"precoTotal\": 10950,\n      \"quantidadeTotal\": 3,\n      \"idUsuario\": \"0uxuPY0cbmQhpEz1\",\n      \"_id\": \"aFOUqntef4iaOwWfg\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "paths.carrinhos.get.responses.400.description",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/carrinhos?_id=string&precoTotal=1300&quantidadeTotal=2&idUsuario=string",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "carrinhos"
+                  ],
+                  "query": [
+                    {
+                      "key": "_id",
+                      "value": "string"
+                    },
+                    {
+                      "description": "components.parameters.precoTotal.description",
+                      "key": "precoTotal",
+                      "value": "1300"
+                    },
+                    {
+                      "description": "components.parameters.quantidadeTotal.description",
+                      "key": "quantidadeTotal",
+                      "value": "2"
+                    },
+                    {
+                      "key": "idUsuario",
+                      "value": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"precoTotal\": \"precoTotal deve ser um número\"\n}"
+            },
+            {
+              "name": "components.responses.LimiteDeRequisicoes.description",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/carrinhos?_id=string&precoTotal=1300&quantidadeTotal=2&idUsuario=string",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "carrinhos"
+                  ],
+                  "query": [
+                    {
+                      "key": "_id",
+                      "value": "string"
+                    },
+                    {
+                      "description": "components.parameters.precoTotal.description",
+                      "key": "precoTotal",
+                      "value": "1300"
+                    },
+                    {
+                      "description": "components.parameters.quantidadeTotal.description",
+                      "key": "quantidadeTotal",
+                      "value": "2"
+                    },
+                    {
+                      "key": "idUsuario",
+                      "value": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "components.responses.LimiteDeRequisicoes.headers.Retry-After.description",
+                    "type": "text/plain"
+                  },
+                  "key": "Retry-After",
+                  "value": "30"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Este IP passou de 300 requisições em 30 segundos. Teste de carga no ServeRest online atrapalha o estudo de outras pessoas: rode o ServeRest na sua máquina com npx serverest, sem limite, e acompanhe o servidor em http://localhost:3000/status. Aguarde o tempo do header Retry-After. Leia a documentação: https://github.com/ServeRest/ServeRest#teste-de-carga\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "paths.carrinhos.post.summary",
+          "request": {
+            "auth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "key",
+                  "value": "Authorization",
+                  "type": "string"
+                },
+                {
+                  "key": "value",
+                  "value": "{{apiKey}}",
+                  "type": "string"
+                },
+                {
+                  "key": "in",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"produtos\": [\n    {\n      \"idProduto\": \"BeeJh5lz3k6kSIzA\",\n      \"quantidade\": 1\n    },\n    {\n      \"idProduto\": \"K6leHdftCeOJj8BJ\",\n      \"quantidade\": 3\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/carrinhos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carrinhos"
+              ]
+            },
+            "description": "paths.carrinhos.post.description"
+          },
+          "response": [
+            {
+              "name": "paths.carrinhos.post.responses.201.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: apikey",
+                    "key": "Authorization",
+                    "value": "<API Key>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"produtos\": [\n    {\n      \"idProduto\": \"BeeJh5lz3k6kSIzA\",\n      \"quantidade\": 1\n    },\n    {\n      \"idProduto\": \"K6leHdftCeOJj8BJ\",\n      \"quantidade\": 3\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/carrinhos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "carrinhos"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Cadastro realizado com sucesso\",\n  \"_id\": \"jogfODIlXsqxNFS2\"\n}"
+            },
+            {
+              "name": "paths.carrinhos.post.responses.400.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: apikey",
+                    "key": "Authorization",
+                    "value": "<API Key>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"produtos\": [\n    {\n      \"idProduto\": \"BeeJh5lz3k6kSIzA\",\n      \"quantidade\": 1\n    },\n    {\n      \"idProduto\": \"K6leHdftCeOJj8BJ\",\n      \"quantidade\": 3\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/carrinhos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "carrinhos"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Não é permitido possuir produto duplicado | Não é permitido ter mais de 1 carrinho | Produto não encontrado | Produto não possui quantidade suficiente | precoTotal ou quantidadeTotal do carrinho não pode passar de 9007199254740991\"\n}"
+            },
+            {
+              "name": "components.responses.TokenInvalido.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: apikey",
+                    "key": "Authorization",
+                    "value": "<API Key>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"produtos\": [\n    {\n      \"idProduto\": \"BeeJh5lz3k6kSIzA\",\n      \"quantidade\": 1\n    },\n    {\n      \"idProduto\": \"K6leHdftCeOJj8BJ\",\n      \"quantidade\": 3\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/carrinhos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "carrinhos"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Token de acesso ausente, inválido, expirado ou usuário do token não existe mais\"\n}"
+            },
+            {
+              "name": "components.responses.CorpoGrandeDemais.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: apikey",
+                    "key": "Authorization",
+                    "value": "<API Key>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"produtos\": [\n    {\n      \"idProduto\": \"BeeJh5lz3k6kSIzA\",\n      \"quantidade\": 1\n    },\n    {\n      \"idProduto\": \"K6leHdftCeOJj8BJ\",\n      \"quantidade\": 3\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/carrinhos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "carrinhos"
+                  ]
+                }
+              },
+              "status": "Request Entity Too Large",
+              "code": 413,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Payload too large\"\n}"
+            },
+            {
+              "name": "components.responses.CorpoNaoSuportado.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: apikey",
+                    "key": "Authorization",
+                    "value": "<API Key>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"produtos\": [\n    {\n      \"idProduto\": \"BeeJh5lz3k6kSIzA\",\n      \"quantidade\": 1\n    },\n    {\n      \"idProduto\": \"K6leHdftCeOJj8BJ\",\n      \"quantidade\": 3\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/carrinhos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "carrinhos"
+                  ]
+                }
+              },
+              "status": "Unsupported Media Type",
+              "code": 415,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Unsupported charset\",\n  \"charset\": \"latin9\"\n}"
+            },
+            {
+              "name": "components.responses.LimiteDeRequisicoes.description",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: apikey",
+                    "key": "Authorization",
+                    "value": "<API Key>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"produtos\": [\n    {\n      \"idProduto\": \"BeeJh5lz3k6kSIzA\",\n      \"quantidade\": 1\n    },\n    {\n      \"idProduto\": \"K6leHdftCeOJj8BJ\",\n      \"quantidade\": 3\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/carrinhos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "carrinhos"
+                  ]
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "components.responses.LimiteDeRequisicoes.headers.Retry-After.description",
+                    "type": "text/plain"
+                  },
+                  "key": "Retry-After",
+                  "value": "30"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Este IP passou de 300 requisições em 30 segundos. Teste de carga no ServeRest online atrapalha o estudo de outras pessoas: rode o ServeRest na sua máquina com npx serverest, sem limite, e acompanhe o servidor em http://localhost:3000/status. Aguarde o tempo do header Retry-After. Leia a documentação: https://github.com/ServeRest/ServeRest#teste-de-carga\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "cadastroAdministrador",
+          "item": [
+            {
+              "name": "Criar administrador",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const responseJSON = pm.response.json();",
+                      "",
+                      "const schema = {",
+                      "    \"type\": \"object\",",
+                      "    \"properties\": {",
+                      "      \"message\": {",
+                      "        \"type\": \"string\",",
+                      "        \"const\": \"Cadastro realizado com sucesso\"",
+                      "      },",
+                      "      \"_id\": {",
+                      "        \"type\": \"string\",",
+                      "        \"minLength\": 16",
+                      "      }",
+                      "    },",
+                      "    \"required\": [\"message\", \"_id\"]",
+                      "};",
+                      "",
+                      "pm.environment.set(\"adminUserId\", responseJSON._id);",
+                      "",
+                      "pm.test(\"Status Code é 201\", function(){",
+                      "",
+                      "    pm.response.to.have.status(201);",
+                      "",
+                      "});",
+                      "",
+                      "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                      "",
+                      "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                      "",
+                      "});",
+                      "",
+                      "pm.test(\"Schema Válido\", function(){",
+                      "",
+                      "    pm.response.to.have.jsonSchema(schema);",
+                      "",
+                      "});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.info.iteration > 0) {",
+                      "    pm.execution.skipRequest();",
+                      "    return;",
+                      "}",
+                      "",
+                      "const randomEmail = pm.variables.replaceIn(\"{{$randomEmail}}\");",
+                      "",
+                      "pm.variables.set(\"adminEmail\", randomEmail);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nome\": \"Usuario Administrador\",\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"12345678a\",\n  \"administrador\": \"true\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "usuarios"
+                  ]
+                },
+                "description": "Não é permitido cadastrar usuário com email já utilizado"
+              },
+              "response": [
+                {
+                  "name": "Cadastro com sucesso",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"Fulano da Silva\",\n  \"email\": \"beltrano@qa.com.br\",\n  \"password\": \"teste\",\n  \"administrador\": \"true\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/usuarios",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "usuarios"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Cadastro realizado com sucesso\",\n  \"_id\": \"jogfODIlXsqxNFS2\"\n}"
+                },
+                {
+                  "name": "E-mail já cadastrado",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"Fulano da Silva\",\n  \"email\": \"beltrano@qa.com.br\",\n  \"password\": \"teste\",\n  \"administrador\": \"true\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/usuarios",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "usuarios"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Este email já está sendo usado\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "loginAdministrador",
+          "item": [
+            {
+              "name": "Realizar login",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const responseJSON = pm.response.json();",
+                      "",
+                      "const schema = {",
+                      "\t\"type\": \"object\",",
+                      "\t\"properties\": {",
+                      "\t\t\"message\": {",
+                      "\t\t\t\"type\": \"string\", ",
+                      "\t\t\t\"const\": \"Login realizado com sucesso\"",
+                      "\t\t},",
+                      "\t\t\"authorization\": {",
+                      "\t\t\t\"type\": \"string\",",
+                      "\t\t\t\"minLength\": 16 ",
+                      "\t\t}",
+                      "\t},",
+                      "\t\"required\": [\"message\", \"authorization\"]",
+                      "};",
+                      "",
+                      "const hashToken = responseJSON.authorization.replace(\"Bearer \", \"\").trim();",
+                      "",
+                      "pm.environment.set(\"token\", hashToken);",
+                      "",
+                      "pm.test(\"Status Code é 200 OK\", function(){",
+                      "",
+                      "\tpm.response.to.have.status(200);",
+                      "",
+                      "});",
+                      "",
+                      "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                      "",
+                      "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                      "",
+                      "});",
+                      "",
+                      "pm.test(\"Schema Válido\", function(){",
+                      "",
+                      "    pm.response.to.have.jsonSchema(schema);",
+                      "",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"12345678a\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                },
+                "description": "A duração do token retornado em authorization é de 600 segundos (10 minutos). Caso esteja expirado irá receber status code 401 (Unauthorized).\n"
+              },
+              "response": [
+                {
+                  "name": "Login realizado com sucesso",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"email\": \"fulano@qa.com\",\n  \"password\": \"teste\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/login",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "login"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Login realizado com sucesso\",\n  \"authorization\": \"Bearer {{json_web_token}}\"\n}"
+                },
+                {
+                  "name": "E-mail e/ou senha inválidos",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"email\": \"fulano@qa.com\",\n  \"password\": \"teste\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/login",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "login"
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Email e/ou senha inválidos\"\n}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "loginTestesNegativos",
+      "item": [
+        {
+          "name": "Realizar login com formato de e-mail inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"email\": {",
+                  "        \"type\": \"string\",",
+                  "        \"const\": \"email deve ser um email válido\"",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"email\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 400\", function(){",
+                  "",
+                  "\tpm.response.to.have.status(400);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "\tpm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "\tpm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@\",\n  \"password\": \"12345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "description": "A duração do token retornado em authorization é de 600 segundos (10 minutos). Caso esteja expirado irá receber status code 401 (Unauthorized).\n"
+          },
+          "response": [
+            {
+              "name": "Login realizado com sucesso",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"fulano@qa.com\",\n  \"password\": \"teste\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Login realizado com sucesso\",\n  \"authorization\": \"Bearer {{json_web_token}}\"\n}"
+            },
+            {
+              "name": "E-mail e/ou senha inválidos",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"fulano@qa.com\",\n  \"password\": \"teste\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Email e/ou senha inválidos\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Realizar login com credenciais inválidas",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const user = {",
+                  "  nome: pm.variables.replaceIn(\"{{$randomFullName}}\"),",
+                  "  email: pm.variables.replaceIn(\"{{$randomEmail}}\"),",
+                  "  password: pm.variables.replaceIn(\"{{$randomPassword}}\"),",
+                  "  administrador: \"true\"",
+                  "};",
+                  "",
+                  "const createUserRequest = {",
+                  "    method: \"POST\",",
+                  "    url: pm.variables.get(\"baseUrl\") + \"/usuarios\",",
+                  "    header: {",
+                  "        \"Content-Type\": \"application/json\"",
+                  "    },",
+                  "    body: {",
+                  "        mode: \"raw\",",
+                  "        raw: JSON.stringify(user)",
+                  "    }",
+                  "};",
+                  "",
+                  "pm.sendRequest(createUserRequest, (err, res) => {",
+                  "",
+                  "    if (err) {",
+                  "        console.log(err);",
+                  "        return;",
+                  "    }",
+                  "",
+                  "    if (res.code !== 201) {",
+                  "        throw new Error(\"Não foi possível criar o usuário para o teste.\");",
+                  "    }",
+                  "});",
+                  "",
+                  "var data = [",
+                  "",
+                  "// E-mail inválido",
+                  "",
+                  "{",
+                  "  email: \"nilo_083@yahoo.com\",",
+                  "  password: user.password",
+                  "},",
+                  "",
+                  "// Senha inválida",
+                  "",
+                  "{",
+                  "  email: user.email,",
+                  "  password: \"cH_w7j9R\"",
+                  "},",
+                  "",
+                  "// E-mail e senha inválidos",
+                  "",
+                  "{",
+                  "  email: \"lidia2721@live.com\",",
+                  "  password: \"s$jbZbgQ\"",
+                  "}",
+                  "",
+                  "];",
+                  "",
+                  "if (pm.environment.get(\"ddt_index\") === undefined || pm.environment.get(\"ddt_index\") === null) {",
+                  "",
+                  "    pm.environment.set(\"ddt_index\", 0);",
+                  "}",
+                  "",
+                  "const index = parseInt(pm.environment.get(\"ddt_index\"));",
+                  "",
+                  "pm.environment.set(\"requestBody\", JSON.stringify(data[index]));",
+                  "",
+                  "pm.environment.set(\"ddt_total\", data.length);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"message\": {",
+                  "        \"type\": \"string\",",
+                  "        \"const\": \"Email e/ou senha inválidos\"",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"message\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 401\", function(){",
+                  "",
+                  "\tpm.response.to.have.status(401);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "\tpm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "\tpm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "const index = parseInt(pm.environment.get(\"ddt_index\"));",
+                  "",
+                  "const total = parseInt(pm.environment.get(\"ddt_total\"));",
+                  "",
+                  "if (index + 1 < total) {",
+                  "",
+                  "    pm.environment.set(\"ddt_index\", index + 1);",
+                  "    ",
+                  "    pm.execution.setNextRequest(pm.info.requestName); ",
+                  "",
+                  "} else {",
+                  "",
+                  "    pm.environment.unset(\"ddt_index\");",
+                  "",
+                  "    pm.environment.unset(\"ddt_total\");",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{requestBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "description": "A duração do token retornado em authorization é de 600 segundos (10 minutos). Caso esteja expirado irá receber status code 401 (Unauthorized).\n"
+          },
+          "response": [
+            {
+              "name": "Login realizado com sucesso",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"fulano@qa.com\",\n  \"password\": \"teste\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Login realizado com sucesso\",\n  \"authorization\": \"Bearer {{json_web_token}}\"\n}"
+            },
+            {
+              "name": "E-mail e/ou senha inválidos",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"fulano@qa.com\",\n  \"password\": \"teste\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Email e/ou senha inválidos\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ]
+}

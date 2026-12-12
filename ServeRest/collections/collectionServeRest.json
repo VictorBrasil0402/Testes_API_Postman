@@ -11105,6 +11105,1303 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "produtosFiltros",
+      "item": [
+        {
+          "name": "Adicionar produto1",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.info.iteration > 0) {",
+                  "    pm.execution.skipRequest();",
+                  "    return;",
+                  "}",
+                  "",
+                  "const randomProductName = pm.variables.replaceIn(\"{{$randomProductName}}\");",
+                  "",
+                  "const randomProductAdjective = pm.variables.replaceIn(\"{{$randomProductAdjective}}\");",
+                  "",
+                  "pm.environment.set(\"product1Name\", randomProductName);",
+                  "",
+                  "pm.variables.set(\"setupPreco\", 200);",
+                  "",
+                  "pm.environment.set(\"product1Adjective\", randomProductAdjective);",
+                  "",
+                  "pm.variables.set(\"setupQuantidade\", 6);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "\t\"type\": \"object\",",
+                  "\t\"properties\": {",
+                  "\t\t\"message\": {",
+                  "\t\t\t\"type\": \"string\",",
+                  "\t\t\t\"const\": \"Cadastro realizado com sucesso\"",
+                  "\t\t},",
+                  "\t\t\"_id\": {",
+                  "\t\t\t\"type\": \"string\",",
+                  "\t\t\t\"minLength\": 16",
+                  "\t\t}",
+                  "\t},",
+                  "\t\"required\": [\"message\", \"_id\"]",
+                  "};",
+                  "",
+                  "pm.environment.set(\"product1Id\", responseJSON._id);",
+                  "",
+                  "pm.test(\"Status Code é 201\", function(){",
+                  "",
+                  "    pm.response.to.have.status(201);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nome\": \"{{product1Name}}\",\r\n  \"preco\": {{setupPreco}},\r\n  \"descricao\": \"{{product1Adjective}}\",\r\n  \"quantidade\": {{setupQuantidade}}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/produtos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Adicionar produto2",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.info.iteration > 0) {",
+                  "    pm.execution.skipRequest();",
+                  "    return;",
+                  "}",
+                  "",
+                  "const randomProductName = pm.variables.replaceIn(\"{{$randomProductName}}\");",
+                  "",
+                  "const randomProductAdjective = pm.variables.replaceIn(\"{{$randomProductAdjective}}\");",
+                  "",
+                  "pm.environment.set(\"product2Name\", randomProductName);",
+                  "",
+                  "pm.variables.set(\"setupPreco\", 130);",
+                  "",
+                  "pm.environment.set(\"product2Adjective\", randomProductAdjective);",
+                  "",
+                  "pm.variables.set(\"setupQuantidade\", 4);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "\t\"type\": \"object\",",
+                  "\t\"properties\": {",
+                  "\t\t\"message\": {",
+                  "\t\t\t\"type\": \"string\",",
+                  "\t\t\t\"const\": \"Cadastro realizado com sucesso\"",
+                  "\t\t},",
+                  "\t\t\"_id\": {",
+                  "\t\t\t\"type\": \"string\",",
+                  "\t\t\t\"minLength\": 16",
+                  "\t\t}",
+                  "\t},",
+                  "\t\"required\": [\"message\", \"_id\"]",
+                  "};",
+                  "",
+                  "pm.environment.set(\"product2Id\", responseJSON._id);",
+                  "",
+                  "pm.test(\"Status Code é 201\", function(){",
+                  "",
+                  "    pm.response.to.have.status(201);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nome\": \"{{product2Name}}\",\r\n  \"preco\": {{setupPreco}},\r\n  \"descricao\": \"{{product2Adjective}}\",\r\n  \"quantidade\": {{setupQuantidade}}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/produtos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Adicionar produto3",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.info.iteration > 0) {",
+                  "    pm.execution.skipRequest();",
+                  "    return;",
+                  "}",
+                  "",
+                  "const randomProductName = pm.variables.replaceIn(\"{{$randomProductName}}\");",
+                  "",
+                  "const randomProductAdjective = pm.variables.replaceIn(\"{{$randomProductAdjective}}\");",
+                  "",
+                  "pm.environment.set(\"product3Name\", randomProductName);",
+                  "",
+                  "pm.variables.set(\"setupPreco\", 130);",
+                  "",
+                  "pm.environment.set(\"product3Adjective\", randomProductAdjective);",
+                  "",
+                  "pm.variables.set(\"setupQuantidade\", 4);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "\t\"type\": \"object\",",
+                  "\t\"properties\": {",
+                  "\t\t\"message\": {",
+                  "\t\t\t\"type\": \"string\",",
+                  "\t\t\t\"const\": \"Cadastro realizado com sucesso\"",
+                  "\t\t},",
+                  "\t\t\"_id\": {",
+                  "\t\t\t\"type\": \"string\",",
+                  "\t\t\t\"minLength\": 16",
+                  "\t\t}",
+                  "\t},",
+                  "\t\"required\": [\"message\", \"_id\"]",
+                  "};",
+                  "",
+                  "pm.environment.set(\"product3Id\", responseJSON._id);",
+                  "",
+                  "pm.test(\"Status Code é 201\", function(){",
+                  "",
+                  "    pm.response.to.have.status(201);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nome\": \"{{product3Name}}\",\r\n  \"preco\": {{setupPreco}},\r\n  \"descricao\": \"{{product3Adjective}}\",\r\n  \"quantidade\": {{setupQuantidade}}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/produtos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar produtos por ID",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const varId = pm.iterationData.get(\"id\");",
+                  "",
+                  "const realId = pm.environment.get(varId);",
+                  "",
+                  "pm.variables.set(\"resolvedProductId\", realId);",
+                  "",
+                  "const varNome = pm.iterationData.get(\"nome\");",
+                  "",
+                  "const realNome = pm.environment.get(varNome);",
+                  "",
+                  "pm.variables.set(\"resolvedProductName\", realNome);",
+                  "",
+                  "const varDescricao = pm.iterationData.get(\"descricao\");",
+                  "",
+                  "const realDescricao = pm.environment.get(varDescricao);",
+                  "",
+                  "pm.variables.set(\"resolvedProductDescription\", realDescricao);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"quantidade\": {",
+                  "        \"type\": \"integer\",",
+                  "        \"minimum\": 1",
+                  "      },",
+                  "      \"produtos\": {",
+                  "        \"type\": \"array\",",
+                  "        \"items\": {",
+                  "          \"nome\": {",
+                  "            \"type\": \"string\"",
+                  "          },",
+                  "          \"preco\": {",
+                  "            \"type\": \"integer\"",
+                  "          },",
+                  "          \"descricao\": {",
+                  "            \"type\": \"string\"",
+                  "          },",
+                  "          \"quantidade\": {",
+                  "            \"type\": \"integer\"",
+                  "          },",
+                  "          \"_id\": {",
+                  "            \"type\": \"string\",",
+                  "            \"minLength\": 16",
+                  "          }",
+                  "        },",
+                  "      \"required\": [\"nome\", \"preco\", \"descricao\", \"quantidade\", \"_id\"]",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"quantidade\", \"produtos\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "\tpm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "\tpm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "\tpm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Quantidade Corresponde ao Array\", function(){",
+                  "",
+                  "\tpm.expect(responseJSON.quantidade).to.eql(responseJSON.produtos.length);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Dados do Produto Correspondem ao Cadastro\", function(){",
+                  "",
+                  "    const expectedName = pm.variables.get(\"resolvedProductName\");",
+                  "",
+                  "    const expectedPrice = pm.iterationData.get(\"preco\");",
+                  "",
+                  "    const expectedDescription = pm.variables.get(\"resolvedProductDescription\");",
+                  "",
+                  "    const expectedQuantity = pm.iterationData.get(\"quantidade\");",
+                  "",
+                  "    const productId = pm.variables.get(\"resolvedProductId\");",
+                  "",
+                  "    responseJSON.produtos.forEach((product) => {",
+                  "",
+                  "        pm.expect(product.nome).to.eql(expectedName);",
+                  "        pm.expect(product.preco).to.eql(expectedPrice);",
+                  "        pm.expect(product.descricao).to.eql(expectedDescription);",
+                  "        pm.expect(product.quantidade).to.eql(expectedQuantity);",
+                  "        pm.expect(product._id).to.eql(productId);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos?_id={{resolvedProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos"
+              ],
+              "query": [
+                {
+                  "key": "_id",
+                  "value": "{{resolvedProductId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar produtos por nome",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const varNome = pm.iterationData.get(\"nome\");",
+                  "",
+                  "const realNome = pm.environment.get(varNome);",
+                  "",
+                  "pm.variables.set(\"resolvedProductName\", realNome);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"quantidade\": {",
+                  "        \"type\": \"integer\",",
+                  "        \"minimum\": 1",
+                  "      },",
+                  "      \"produtos\": {",
+                  "        \"type\": \"array\",",
+                  "        \"items\": {",
+                  "          \"nome\": {",
+                  "            \"type\": \"string\"",
+                  "          },",
+                  "          \"preco\": {",
+                  "            \"type\": \"integer\"",
+                  "          },",
+                  "          \"descricao\": {",
+                  "            \"type\": \"string\"",
+                  "          },",
+                  "          \"quantidade\": {",
+                  "            \"type\": \"integer\"",
+                  "          },",
+                  "          \"_id\": {",
+                  "            \"type\": \"string\",",
+                  "            \"minLength\": 16",
+                  "          }",
+                  "        },",
+                  "      \"required\": [\"nome\", \"preco\", \"descricao\", \"quantidade\", \"_id\"]",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"quantidade\", \"produtos\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "\tpm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "\tpm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "\tpm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Quantidade Corresponde ao Array\", function(){",
+                  "",
+                  "\tpm.expect(responseJSON.quantidade).to.eql(responseJSON.produtos.length);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Nome do Produto Corresponde ao Cadastro\", function(){",
+                  "",
+                  "    const expectedName = pm.variables.get(\"resolvedProductName\");",
+                  "",
+                  "    responseJSON.produtos.forEach((product) => {",
+                  "",
+                  "        pm.expect(product.nome).to.eql(expectedName);",
+                  "    });",
+                  "});",
+                  "",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos?nome={{resolvedProductName}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos"
+              ],
+              "query": [
+                {
+                  "key": "nome",
+                  "value": "{{resolvedProductName}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar produtos por preço",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"quantidade\": {",
+                  "        \"type\": \"integer\",",
+                  "        \"minimum\": 1",
+                  "      },",
+                  "      \"produtos\": {",
+                  "        \"type\": \"array\",",
+                  "        \"items\": {",
+                  "          \"nome\": {",
+                  "            \"type\": \"string\"",
+                  "          },",
+                  "          \"preco\": {",
+                  "            \"type\": \"integer\"",
+                  "          },",
+                  "          \"descricao\": {",
+                  "            \"type\": \"string\"",
+                  "          },",
+                  "          \"quantidade\": {",
+                  "            \"type\": \"integer\"",
+                  "          },",
+                  "          \"_id\": {",
+                  "            \"type\": \"string\",",
+                  "            \"minLength\": 16",
+                  "          }",
+                  "        },",
+                  "      \"required\": [\"nome\", \"preco\", \"descricao\", \"quantidade\", \"_id\"]",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"quantidade\", \"produtos\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "\tpm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "\tpm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "\tpm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Quantidade Corresponde ao Array\", function(){",
+                  "",
+                  "\tpm.expect(responseJSON.quantidade).to.eql(responseJSON.produtos.length);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Todos os Produtos Possuem Preço Correto\", function(){",
+                  "",
+                  "    const expectedPrice = pm.iterationData.get(\"preco\");",
+                  "",
+                  "    responseJSON.produtos.forEach((product) => {",
+                  "",
+                  "        pm.expect(product.preco).to.eql(expectedPrice);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos?preco={{preco}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos"
+              ],
+              "query": [
+                {
+                  "key": "preco",
+                  "value": "{{preco}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar produtos por descrição",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const varDescricao = pm.iterationData.get(\"descricao\");",
+                  "",
+                  "const realDescricao = pm.environment.get(varDescricao);",
+                  "",
+                  "pm.variables.set(\"resolvedProductDescription\", realDescricao);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"quantidade\": {",
+                  "        \"type\": \"integer\",",
+                  "        \"minimum\": 1",
+                  "      },",
+                  "      \"produtos\": {",
+                  "        \"type\": \"array\",",
+                  "        \"items\": {",
+                  "          \"nome\": {",
+                  "            \"type\": \"string\"",
+                  "          },",
+                  "          \"preco\": {",
+                  "            \"type\": \"integer\"",
+                  "          },",
+                  "          \"descricao\": {",
+                  "            \"type\": \"string\"",
+                  "          },",
+                  "          \"quantidade\": {",
+                  "            \"type\": \"integer\"",
+                  "          },",
+                  "          \"_id\": {",
+                  "            \"type\": \"string\",",
+                  "            \"minLength\": 16",
+                  "          }",
+                  "        },",
+                  "      \"required\": [\"nome\", \"preco\", \"descricao\", \"quantidade\", \"_id\"]",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"quantidade\", \"produtos\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "\tpm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "\tpm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "\tpm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Quantidade Corresponde ao Array\", function(){",
+                  "",
+                  "\tpm.expect(responseJSON.quantidade).to.eql(responseJSON.produtos.length);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Descrição do Produto Corresponde ao Cadastro\", function(){",
+                  "",
+                  "    const expectedDescription = pm.variables.get(\"resolvedProductDescription\");",
+                  "",
+                  "    responseJSON.produtos.forEach((product) => {",
+                  "",
+                  "        pm.expect(product.descricao).to.eql(expectedDescription);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos?descricao={{resolvedProductDescription}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos"
+              ],
+              "query": [
+                {
+                  "key": "descricao",
+                  "value": "{{resolvedProductDescription}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar produtos por quantidade",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"quantidade\": {",
+                  "        \"type\": \"integer\",",
+                  "        \"minimum\": 1",
+                  "      },",
+                  "      \"produtos\": {",
+                  "        \"type\": \"array\",",
+                  "        \"items\": {",
+                  "          \"nome\": {",
+                  "            \"type\": \"string\"",
+                  "          },",
+                  "          \"preco\": {",
+                  "            \"type\": \"integer\"",
+                  "          },",
+                  "          \"descricao\": {",
+                  "            \"type\": \"string\"",
+                  "          },",
+                  "          \"quantidade\": {",
+                  "            \"type\": \"integer\"",
+                  "          },",
+                  "          \"_id\": {",
+                  "            \"type\": \"string\",",
+                  "            \"minLength\": 16",
+                  "          }",
+                  "        },",
+                  "      \"required\": [\"nome\", \"preco\", \"descricao\", \"quantidade\", \"_id\"]",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"quantidade\", \"produtos\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "\tpm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "\tpm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "\tpm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Quantidade Corresponde ao Array\", function(){",
+                  "",
+                  "\tpm.expect(responseJSON.quantidade).to.eql(responseJSON.produtos.length);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Todos os Produtos Possuem Quantidade Correta\", function(){",
+                  "",
+                  "    const expectedQuantity = pm.iterationData.get(\"quantidade\");",
+                  "",
+                  "    responseJSON.produtos.forEach((product) => {",
+                  "",
+                  "        pm.expect(product.quantidade).to.eql(expectedQuantity);",
+                  "",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos?quantidade={{quantidade}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos"
+              ],
+              "query": [
+                {
+                  "key": "quantidade",
+                  "value": "{{quantidade}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar produtos com múltiplos filtros",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const varId = pm.iterationData.get(\"id\");",
+                  "",
+                  "const realId = pm.environment.get(varId);",
+                  "",
+                  "pm.variables.set(\"resolvedProductId\", realId);",
+                  "",
+                  "const varNome = pm.iterationData.get(\"nome\");",
+                  "",
+                  "const realNome = pm.environment.get(varNome);",
+                  "",
+                  "pm.variables.set(\"resolvedProductName\", realNome);",
+                  "",
+                  "const varDescricao = pm.iterationData.get(\"descricao\");",
+                  "",
+                  "const realDescricao = pm.environment.get(varDescricao);",
+                  "",
+                  "pm.variables.set(\"resolvedProductDescription\", realDescricao);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"quantidade\": {",
+                  "        \"type\": \"integer\",",
+                  "        \"minimum\": 1",
+                  "      },",
+                  "      \"produtos\": {",
+                  "        \"type\": \"array\",",
+                  "        \"items\": {",
+                  "          \"nome\": {",
+                  "            \"type\": \"string\"",
+                  "          },",
+                  "          \"preco\": {",
+                  "            \"type\": \"integer\"",
+                  "          },",
+                  "          \"descricao\": {",
+                  "            \"type\": \"string\"",
+                  "          },",
+                  "          \"quantidade\": {",
+                  "            \"type\": \"integer\"",
+                  "          },",
+                  "          \"_id\": {",
+                  "            \"type\": \"string\",",
+                  "            \"minLength\": 16",
+                  "          }",
+                  "        },",
+                  "      \"required\": [\"nome\", \"preco\", \"descricao\", \"quantidade\", \"_id\"]",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"quantidade\", \"produtos\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "\tpm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "\tpm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "\tpm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Quantidade Corresponde ao Array\", function(){",
+                  "",
+                  "\tpm.expect(responseJSON.quantidade).to.eql(responseJSON.produtos.length);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Dados do Produto Correspondem ao Cadastro\", function(){",
+                  "",
+                  "    const expectedName = pm.variables.get(\"resolvedProductName\");",
+                  "",
+                  "    const expectedPrice = pm.iterationData.get(\"preco\");",
+                  "",
+                  "    const expectedDescription = pm.variables.get(\"resolvedProductDescription\");",
+                  "",
+                  "    const expectedQuantity = pm.iterationData.get(\"quantidade\");",
+                  "",
+                  "    const productId = pm.variables.get(\"resolvedProductId\");",
+                  "",
+                  "    responseJSON.produtos.forEach((product) => {",
+                  "",
+                  "        pm.expect(product.nome).to.eql(expectedName);",
+                  "        pm.expect(product.preco).to.eql(expectedPrice);",
+                  "        pm.expect(product.descricao).to.eql(expectedDescription);",
+                  "        pm.expect(product.quantidade).to.eql(expectedQuantity);",
+                  "        pm.expect(product._id).to.eql(productId);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos?nome={{resolvedProductName}}&preco={{preco}}&descricao={{resolvedProductDescription}}&quantidade={{quantidade}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos"
+              ],
+              "query": [
+                {
+                  "key": "nome",
+                  "value": "{{resolvedProductName}}"
+                },
+                {
+                  "key": "preco",
+                  "value": "{{preco}}"
+                },
+                {
+                  "key": "descricao",
+                  "value": "{{resolvedProductDescription}}"
+                },
+                {
+                  "key": "quantidade",
+                  "value": "{{quantidade}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Excluir produto1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const schema = {",
+                  "\t\"type\": \"object\",",
+                  "\t\"properties\": {",
+                  "\t\t\"message\": {",
+                  "\t\t\t\"type\": \"string\",",
+                  "\t\t\t\"const\": \"Registro excluído com sucesso\"",
+                  "\t\t}",
+                  "\t},",
+                  "\t\"required\": [\"message\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const isLastIteration = pm.info.iteration === (pm.info.iterationCount - 1);",
+                  "",
+                  "if (!isLastIteration) {",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos/{{product1Id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos",
+                "{{product1Id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Excluir produto2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const schema = {",
+                  "\t\"type\": \"object\",",
+                  "\t\"properties\": {",
+                  "\t\t\"message\": {",
+                  "\t\t\t\"type\": \"string\",",
+                  "\t\t\t\"const\": \"Registro excluído com sucesso\"",
+                  "\t\t}",
+                  "\t},",
+                  "\t\"required\": [\"message\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const isLastIteration = pm.info.iteration === (pm.info.iterationCount - 1);",
+                  "",
+                  "if (!isLastIteration) {",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos/{{product2Id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos",
+                "{{product2Id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Excluir produto3",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const schema = {",
+                  "\t\"type\": \"object\",",
+                  "\t\"properties\": {",
+                  "\t\t\"message\": {",
+                  "\t\t\t\"type\": \"string\",",
+                  "\t\t\t\"const\": \"Registro excluído com sucesso\"",
+                  "\t\t}",
+                  "\t},",
+                  "\t\"required\": [\"message\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "if (pm.info.iteration === (pm.info.iterationCount - 1)) {",
+                  "    const varsToClean = [",
+                  "        \"product1Id\",",
+                  "        \"product2Id\",",
+                  "        \"product3Id\",",
+                  "        \"product1Name\",",
+                  "        \"product2Name\",",
+                  "        \"product3Name\",",
+                  "        \"product1Adjective\",",
+                  "        \"product2Adjective\",",
+                  "        \"product3Adjective\"",
+                  "    ];",
+                  "",
+                  "    varsToClean.forEach((key) => pm.environment.unset(key));",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const isLastIteration = pm.info.iteration === (pm.info.iterationCount - 1);",
+                  "",
+                  "if (!isLastIteration) {",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos/{{product3Id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos",
+                "{{product3Id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "variable": [

@@ -1227,6 +1227,99 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "filtrosNegativos",
+      "item": [
+        {
+          "name": "Buscar reservas com nomes inexistentes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"array\",",
+                  "    \"items\": {}",
+                  "};",
+                  "",
+                  "// API retorna status 200 OK e array vazio quando nenhuma reserva correspondente é encontrada",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "\tpm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "\tpm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Lista de Reservas Está Vazia\", function(){",
+                  "",
+                  "\tpm.expect(responseJSON.length).to.eql(0);",
+                  "",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rawQuery = pm.iterationData.get(\"queryString\") || \"\";",
+                  "const params = new URLSearchParams(rawQuery);",
+                  "",
+                  "pm.request.url.query.clear();",
+                  "",
+                  "params.forEach((value, key) => {",
+                  "    pm.request.url.query.add({",
+                  "        key: key,",
+                  "        value: value",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {
+              "accept": true
+            }
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "event": [

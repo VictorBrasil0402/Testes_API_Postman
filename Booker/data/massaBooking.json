@@ -1,0 +1,23 @@
+[
+  {
+    "totalPrice": 300,
+    "depositPaid": false,
+    "checkin": "2026-06-05",
+    "checkout": "2026-06-07",
+    "additionalNeeds": "Breakfast",
+    "updatedNeeds": "Early checkout",
+    "updatedTotal": 300,
+    "updatedDepositPaid": true
+  },
+
+  {
+  "totalPrice": 400,
+  "depositPaid": false,
+  "checkin": "2026-06-05",
+  "checkout": "2026-06-08",
+  "additionalNeeds": "Breakfast",
+  "updatedNeeds": "Room service",
+  "updatedTotal": 450,
+  "updatedDepositPaid": true
+  }
+]

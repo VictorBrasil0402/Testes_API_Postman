@@ -12402,6 +12402,304 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "produtosFiltrosNegativos",
+      "item": [
+        {
+          "name": "produtosFiltrosInvalidos",
+          "item": [
+            {
+              "name": "Buscar produtos com dados inválidos",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const responseJSON = pm.response.json();",
+                      "",
+                      "pm.test(\"Status Code é 400\", function(){",
+                      "",
+                      "    pm.response.to.have.status(400);",
+                      "",
+                      "});",
+                      "",
+                      "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                      "",
+                      "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                      "",
+                      "});",
+                      "",
+                      "pm.test(\"Parâmetro Validado Corretamente\", function(){",
+                      "",
+                      "\tpm.expect(responseJSON[pm.iterationData.get(\"expectedField\")]).to.eql(pm.iterationData.get(\"expectedMessage\"));",
+                      "",
+                      "});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const rawQuery = pm.iterationData.get(\"queryString\") || \"\";",
+                      "const params = new URLSearchParams(rawQuery);",
+                      "",
+                      "pm.request.url.query.clear();",
+                      "",
+                      "params.forEach((value, key) => {",
+                      "    pm.request.url.query.add({",
+                      "        key: key,",
+                      "        value: value",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/produtos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "produtos"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Lista de produtos",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/produtos?_id=string&nome=string&preco=470&descricao=string&quantidade=0",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "produtos"
+                      ],
+                      "query": [
+                        {
+                          "key": "_id",
+                          "value": "string"
+                        },
+                        {
+                          "key": "nome",
+                          "value": "string"
+                        },
+                        {
+                          "description": "Filtro por preço. Informe um inteiro maior ou igual a 1.",
+                          "key": "preco",
+                          "value": "470"
+                        },
+                        {
+                          "key": "descricao",
+                          "value": "string"
+                        },
+                        {
+                          "description": "Filtro por quantidade. Informe um inteiro maior ou igual a 0.",
+                          "key": "quantidade",
+                          "value": "0"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"quantidade\": 2,\n  \"produtos\": [\n    {\n      \"nome\": \"Logitech MX Vertical\",\n      \"preco\": 470,\n      \"descricao\": \"Mouse\",\n      \"quantidade\": 381,\n      \"_id\": \"BeeJh5lz3k6kSIzA\"\n    },\n    {\n      \"nome\": \"Samsung 60 polegadas\",\n      \"preco\": 5240,\n      \"descricao\": \"TV\",\n      \"quantidade\": 49977,\n      \"_id\": \"K6leHdftCeOJj8BJ\"\n    }\n  ]\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "produtosInexistentes",
+          "item": [
+            {
+              "name": "Buscar produtos inexistentes",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const responseJSON = pm.response.json();",
+                      "",
+                      "const schema = {",
+                      "    \"type\": \"object\",",
+                      "    \"properties\": {",
+                      "      \"quantidade\": {",
+                      "        \"type\": \"integer\",",
+                      "        \"const\": 0",
+                      "      },",
+                      "      \"produtos\": {",
+                      "        \"type\": \"array\",",
+                      "        \"items\": {}",
+                      "      }",
+                      "    },",
+                      "    \"required\": [\"quantidade\", \"produtos\"]",
+                      "};",
+                      "",
+                      "// API retorna status 200 OK e dados zerados para produto não encontrado",
+                      "",
+                      "pm.test(\"Status Code é 200 OK\", function(){",
+                      "",
+                      "  pm.response.to.have.status(200);",
+                      "",
+                      "});",
+                      "",
+                      "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                      "",
+                      "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+                      "",
+                      "});",
+                      "",
+                      "pm.test(\"Schema Válido\", function(){",
+                      "",
+                      "  pm.response.to.have.jsonSchema(schema);",
+                      "",
+                      "});",
+                      "",
+                      "pm.test(\"Quantidade de Produtos é Igual a 0\", function(){",
+                      "",
+                      "\tpm.expect(responseJSON.quantidade).to.eql(0);",
+                      "",
+                      "});",
+                      "",
+                      "pm.test(\"Lista de Produtos Está Vazia\", function(){",
+                      "",
+                      "\tpm.expect(responseJSON.produtos.length).to.eql(0);",
+                      "",
+                      "});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const rawQuery = pm.iterationData.get(\"queryString\") || \"\";",
+                      "const params = new URLSearchParams(rawQuery);",
+                      "",
+                      "pm.request.url.query.clear();",
+                      "",
+                      "params.forEach((value, key) => {",
+                      "    pm.request.url.query.add({",
+                      "        key: key,",
+                      "        value: value",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/produtos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "produtos"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Lista de produtos",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/produtos?_id=string&nome=string&preco=470&descricao=string&quantidade=0",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "produtos"
+                      ],
+                      "query": [
+                        {
+                          "key": "_id",
+                          "value": "string"
+                        },
+                        {
+                          "key": "nome",
+                          "value": "string"
+                        },
+                        {
+                          "description": "Filtro por preço. Informe um inteiro maior ou igual a 1.",
+                          "key": "preco",
+                          "value": "470"
+                        },
+                        {
+                          "key": "descricao",
+                          "value": "string"
+                        },
+                        {
+                          "description": "Filtro por quantidade. Informe um inteiro maior ou igual a 0.",
+                          "key": "quantidade",
+                          "value": "0"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"quantidade\": 2,\n  \"produtos\": [\n    {\n      \"nome\": \"Logitech MX Vertical\",\n      \"preco\": 470,\n      \"descricao\": \"Mouse\",\n      \"quantidade\": 381,\n      \"_id\": \"BeeJh5lz3k6kSIzA\"\n    },\n    {\n      \"nome\": \"Samsung 60 polegadas\",\n      \"preco\": 5240,\n      \"descricao\": \"TV\",\n      \"quantidade\": 49977,\n      \"_id\": \"K6leHdftCeOJj8BJ\"\n    }\n  ]\n}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "variable": [

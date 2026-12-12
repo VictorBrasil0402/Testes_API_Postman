@@ -1,0 +1,70 @@
+name: API Tests - Postman CLI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  api-tests:
+    runs-on: [self-hosted, linux, api]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate Postman CLI
+        env:
+          POSTMAN_API_KEY: ${{ secrets.POSTMAN_API_KEY }}
+        run: |
+          postman login --with-api-key "$POSTMAN_API_KEY"
+
+      - name: Run PetStore flows
+        env:
+          COLLECTION_ID: ${{ secrets.PETSTORE_COLLECTION_ID }}
+          ENV_ID: ${{ secrets.PETSTORE_ENV_ID }}
+        run: |
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "petCRUD" -d "./PetStore/data/massaPets.json"
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "petFiltrosBasicos" -d "./PetStore/data/massaPetsFiltrosBasicos.json"
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "petFiltrosMultiplasTags" -d "./PetStore/data/massaPetsFiltroTag.json"
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "petTestesNegativos"
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "userCRUD" -d "./PetStore/data/massaUsers.json"
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "userTestesNegativos"
+
+      - name: Run Restful-Booker flows
+        env:
+          COLLECTION_ID: ${{ secrets.BOOKER_COLLECTION_ID }}
+          ENV_ID: ${{ secrets.BOOKER_ENV_ID }}
+        run: |
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "auth" -i "bookingCRUD" -d "./Booker/data/massaBooking.json"
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "auth" -i "testesNegativos"
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "filtrosNegativos" -d "./Booker/data/massaNomesInexistentes.json"
+
+      - name: Run ServeRest auth, users and products flows
+        env:
+          COLLECTION_ID: ${{ secrets.SERVEREST_COLLECTION_ID }}
+          ENV_ID: ${{ secrets.SERVEREST_ENV_ID }}
+        run: |
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "auth"
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "loginTestesNegativos"
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "usuariosCRUD" -d "./ServeRest/data/massaUsuarios.json"
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "usuariosFiltros" -d "./ServeRest/data/massaUsuariosFiltros.json"
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "usuariosTestesNegativos"
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "usuariosFiltrosInvalidos" -d "./ServeRest/data/massaUsuariosFiltrosInvalidos.json"
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "usuariosInexistentes" -d "./ServeRest/data/massaUsuariosInexistentes.json"
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "auth" -i "produtosCRUD" -d "./ServeRest/data/massaProdutos.json"
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "auth" -i "produtosFiltros" -d "./ServeRest/data/massaProdutosFiltros.json"
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "auth" -i "produtosTestesNegativos"
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "produtosFiltrosInvalidos" -d "./ServeRest/data/massaProdutosFiltrosInvalidos.json"
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "produtosInexistentes" -d "./ServeRest/data/massaProdutosInexistentes.json"
+
+      - name: Run ServeRest carts flows
+        env:
+          COLLECTION_ID: ${{ secrets.SERVEREST_COLLECTION_ID }}
+          ENV_ID: ${{ secrets.SERVEREST_ENV_ID }}
+        run: |
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "carrinhosFlow"
+          postman collection run "$COLLECTION_ID" -e "$ENV_ID" -i "carrinhosTestesNegativos"   

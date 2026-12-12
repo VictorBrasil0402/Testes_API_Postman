@@ -1,0 +1,19 @@
+[
+  {
+    "initialPassword": "18989672fvs",
+    "updatedPassword": "18989672fvs*",
+    "tipoAdministrador": "false"
+  },
+
+  {
+    "initialPassword": "64723853ss",
+    "updatedPassword": "64723853s$",
+    "tipoAdministrador": "true"
+  },
+
+  {
+    "initialPassword": "2957395a",
+    "updatedPassword": "2957395aA#",
+    "tipoAdministrador": "false"
+  }
+]

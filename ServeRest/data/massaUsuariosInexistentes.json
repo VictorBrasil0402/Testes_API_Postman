@@ -1,0 +1,6 @@
+[
+  {"queryString": "_id=6Szsxhu2kTDlTkKr"},
+  {"queryString": "nome=Nome Usuario Inexist"},
+  {"queryString": "email=usuario_010@teste.com"},
+  {"queryString": "_id=w6VM2Xbu1o1vDWmD&nome=Teste Nome Usuario&email=fakeuser5291@email.com&administrador=true"}
+]

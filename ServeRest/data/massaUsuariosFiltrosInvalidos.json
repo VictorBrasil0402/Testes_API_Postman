@@ -1,0 +1,19 @@
+[
+  {
+    "queryString": "email=usuario@gmail",
+    "expectedField": "email",
+    "expectedMessage": "email deve ser um email válido"
+  },
+
+  {
+    "queryString": "email=usuario@",
+    "expectedField": "email",
+    "expectedMessage": "email deve ser um email válido"
+  },
+
+  {
+    "queryString": "administrador=adm",
+    "expectedField": "administrador",
+    "expectedMessage": "administrador deve ser 'true' ou 'false'"
+  }
+]

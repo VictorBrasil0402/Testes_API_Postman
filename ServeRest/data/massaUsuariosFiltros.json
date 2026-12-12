@@ -1,0 +1,5 @@
+[
+    {"id": "user1Id", "nome": "John Doe", "email": "randomEmail1", "password": "769261", "administrador": "true"},
+    {"id": "user2Id", "nome": "Joe Blow", "email": "randomEmail2", "password": "828351", "administrador": "false"},
+    {"id": "user3Id", "nome": "John Doe", "email": "randomEmail3", "password": "769261", "administrador": "true"}
+]

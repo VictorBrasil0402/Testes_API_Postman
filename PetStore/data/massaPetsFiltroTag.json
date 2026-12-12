@@ -1,0 +1,14 @@
+[
+  {
+    "categoryId": 1,
+    "categoryName": "dog",
+    "tags": ["vaccinated", "bathed"],
+    "status": "available"
+  },
+  {
+    "categoryId": 2,
+    "categoryName": "cat",
+    "tags": ["vaccinated", "bathed", "dewormed"],
+    "status": "sold"
+  }
+]

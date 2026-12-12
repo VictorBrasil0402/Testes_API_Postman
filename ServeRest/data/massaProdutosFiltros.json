@@ -1,0 +1,25 @@
+[
+  {
+    "id": "product1Id",
+    "nome": "product1Name",
+    "preco": 200,
+    "descricao": "product1Adjective",
+    "quantidade": 6
+ },
+
+ {
+    "id": "product2Id",
+    "nome": "product2Name",
+    "preco": 130,
+    "descricao": "product2Adjective",
+    "quantidade": 4
+ },
+
+ {
+    "id": "product3Id",
+    "nome": "product3Name",
+    "preco": 130,
+    "descricao": "product3Adjective",
+    "quantidade": 4
+ }
+]

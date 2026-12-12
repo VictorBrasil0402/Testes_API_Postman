@@ -1,0 +1,21 @@
+[
+  {
+    "firstName": "Pedro",
+    "lastName": "Souza",
+    "initialPassword": "4758292Ps",
+    "updatedPassword": "2850271Ps$",
+    "phone": "79989543382",
+    "initialStatus": 0,
+    "updatedStatus": 1
+  },
+
+  {
+    "firstName": "Matheus",
+    "lastName": "Rocha",
+    "initialPassword": "p23849M#",
+    "updatedPassword": "Mr98252*",
+    "phone": "69996449874",
+    "initialStatus": 0,
+    "updatedStatus": 1
+  }
+]

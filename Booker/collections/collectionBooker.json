@@ -113,6 +113,1120 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "bookingCRUD",
+      "item": [
+        {
+          "name": "Criar reserva",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "const randomFirstName = pm.variables.replaceIn(\"{{$randomFirstName}}\");",
+                  "",
+                  "const randomLastName = pm.variables.replaceIn(\"{{$randomLastName}}\");",
+                  "",
+                  "pm.environment.set(\"firstName\", randomFirstName);",
+                  "",
+                  "pm.environment.set(\"lastName\", randomLastName);",
+                  ""
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"bookingid\": {",
+                  "        \"type\": \"integer\",",
+                  "        \"minimum\": 1",
+                  "      },",
+                  "      \"booking\": {",
+                  "        \"type\": \"object\",",
+                  "        \"properties\": {",
+                  "          \"firstname\": {",
+                  "            \"type\": \"string\"",
+                  "          },",
+                  "          \"lastname\": {",
+                  "            \"type\": \"string\"",
+                  "          },",
+                  "          \"totalprice\": {",
+                  "            \"type\": \"integer\"",
+                  "          },",
+                  "          \"depositpaid\": {",
+                  "            \"type\": \"boolean\"",
+                  "          },",
+                  "          \"bookingdates\": {",
+                  "            \"type\": \"object\",",
+                  "            \"properties\": {",
+                  "              \"checkin\": {",
+                  "                \"type\": \"string\",",
+                  "                \"format\": \"date\"",
+                  "              },",
+                  "              \"checkout\": {",
+                  "                \"type\": \"string\",",
+                  "                \"format\": \"date\"",
+                  "              }",
+                  "            },",
+                  "            \"required\": [\"checkin\", \"checkout\"]",
+                  "          },",
+                  "          \"additionalneeds\": {",
+                  "            \"type\": \"string\"",
+                  "          }",
+                  "        }",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"bookingid\", \"booking\"]",
+                  "};",
+                  "        ",
+                  "pm.environment.set(\"bookingId\", responseJSON.bookingid);",
+                  "",
+                  "// API retorna status 200 OK para criação de reserva",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Campos da Resposta com Valores Corretos\", function(){",
+                  "",
+                  "    pm.expect(responseJSON.booking.firstname).to.eql(pm.environment.get(\"firstName\"));",
+                  "    pm.expect(responseJSON.booking.lastname).to.eql(pm.environment.get(\"lastName\"));",
+                  "    pm.expect(responseJSON.booking.totalprice).to.eql(pm.iterationData.get(\"totalPrice\"));",
+                  "    pm.expect(responseJSON.booking.depositpaid).to.eql(pm.iterationData.get(\"depositPaid\"));",
+                  "    pm.expect(responseJSON.booking.bookingdates.checkin).to.eql(pm.iterationData.get(\"checkin\"));",
+                  "    pm.expect(responseJSON.booking.bookingdates.checkout).to.eql(pm.iterationData.get(\"checkout\"));",
+                  "    pm.expect(responseJSON.booking.additionalneeds).to.eql(pm.iterationData.get(\"additionalNeeds\"));",
+                  "",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {
+              "accept": true,
+              "content-type": true
+            }
+          },
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstname\" : \"{{firstName}}\",\r\n  \"lastname\" : \"{{lastName}}\",\r\n  \"totalprice\" : {{totalPrice}},\r\n  \"depositpaid\" : {{depositPaid}},\r\n  \"bookingdates\" : {\r\n  \"checkin\" : \"{{checkin}}\",\r\n  \"checkout\" : \"{{checkout}}\"\r\n  },\r\n  \"additionalneeds\" : \"{{additionalNeeds}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar reserva",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"firstname\": {",
+                  "        \"type\": \"string\"",
+                  "      },",
+                  "      \"lastname\": {",
+                  "        \"type\": \"string\"",
+                  "      },",
+                  "      \"totalprice\": {",
+                  "        \"type\": \"integer\"",
+                  "      },",
+                  "      \"depositpaid\": {",
+                  "        \"type\": \"boolean\"",
+                  "      },",
+                  "      \"bookingdates\": {",
+                  "        \"type\": \"object\",",
+                  "        \"properties\": {",
+                  "          \"checkin\": {",
+                  "            \"type\": \"string\",",
+                  "            \"format\": \"date\"",
+                  "          },",
+                  "          \"checkout\": {",
+                  "            \"type\": \"string\",",
+                  "            \"format\": \"date\"",
+                  "          }",
+                  "        },",
+                  "        \"required\": [\"checkin\", \"checkout\"]",
+                  "      },",
+                  "      \"additionalneeds\": {",
+                  "        \"type\": \"string\"",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"firstname\", \"lastname\", \"totalprice\", \"depositpaid\", \"bookingdates\", \"additionalneeds\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Campos da Resposta com Valores Corretos\", function(){",
+                  "",
+                  "    pm.expect(responseJSON.firstname).to.eql(pm.environment.get(\"firstName\"));",
+                  "    pm.expect(responseJSON.lastname).to.eql(pm.environment.get(\"lastName\"));",
+                  "    pm.expect(responseJSON.totalprice).to.eql(pm.iterationData.get(\"totalPrice\"));",
+                  "    pm.expect(responseJSON.depositpaid).to.eql(pm.iterationData.get(\"depositPaid\"));",
+                  "    pm.expect(responseJSON.bookingdates.checkin).to.eql(pm.iterationData.get(\"checkin\"));",
+                  "    pm.expect(responseJSON.bookingdates.checkout).to.eql(pm.iterationData.get(\"checkout\"));",
+                  "    pm.expect(responseJSON.additionalneeds).to.eql(pm.iterationData.get(\"additionalNeeds\"));",
+                  "",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {
+              "accept": true
+            }
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar reserva completa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"firstname\": {",
+                  "        \"type\": \"string\"",
+                  "      },",
+                  "      \"lastname\": {",
+                  "        \"type\": \"string\"",
+                  "      },",
+                  "      \"totalprice\": {",
+                  "        \"type\": \"integer\"",
+                  "      },",
+                  "      \"depositpaid\": {",
+                  "        \"type\": \"boolean\"",
+                  "      },",
+                  "      \"bookingdates\": {",
+                  "        \"type\": \"object\",",
+                  "        \"properties\": {",
+                  "          \"checkin\": {",
+                  "            \"type\": \"string\",",
+                  "            \"format\": \"date\"",
+                  "          },",
+                  "          \"checkout\": {",
+                  "            \"type\": \"string\",",
+                  "            \"format\": \"date\"",
+                  "          }",
+                  "        },",
+                  "        \"required\": [\"checkin\", \"checkout\"]",
+                  "      },",
+                  "      \"additionalneeds\": {",
+                  "        \"type\": \"string\"",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"firstname\", \"lastname\", \"totalprice\", \"depositpaid\", \"bookingdates\", \"additionalneeds\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Campos da Resposta com Valores Corretos\", function(){",
+                  "",
+                  "    pm.expect(responseJSON.firstname).to.eql(pm.environment.get(\"firstName\"));",
+                  "    pm.expect(responseJSON.lastname).to.eql(pm.environment.get(\"lastName\"));",
+                  "    pm.expect(responseJSON.totalprice).to.eql(pm.iterationData.get(\"updatedTotal\"));",
+                  "    pm.expect(responseJSON.depositpaid).to.eql(pm.iterationData.get(\"depositPaid\"));",
+                  "    pm.expect(responseJSON.bookingdates.checkin).to.eql(pm.iterationData.get(\"checkin\"));",
+                  "    pm.expect(responseJSON.bookingdates.checkout).to.eql(pm.iterationData.get(\"checkout\"));",
+                  "    pm.expect(responseJSON.additionalneeds).to.eql(pm.iterationData.get(\"updatedNeeds\"));    ",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {
+              "content-type": true,
+              "accept": true
+            }
+          },
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{authToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstname\": \"{{firstName}}\",\r\n  \"lastname\": \"{{lastName}}\",\r\n  \"totalprice\": {{updatedTotal}},\r\n  \"depositpaid\": {{depositPaid}},\r\n  \"bookingdates\": {\r\n    \"checkin\": \"{{checkin}}\",\r\n    \"checkout\": \"{{checkout}}\"\r\n  },\r\n  \"additionalneeds\": \"{{updatedNeeds}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validar reserva atualizada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"firstname\": {",
+                  "        \"type\": \"string\"",
+                  "      },",
+                  "      \"lastname\": {",
+                  "        \"type\": \"string\"",
+                  "      },",
+                  "      \"totalprice\": {",
+                  "        \"type\": \"integer\"",
+                  "      },",
+                  "      \"depositpaid\": {",
+                  "        \"type\": \"boolean\"",
+                  "      },",
+                  "      \"bookingdates\": {",
+                  "        \"type\": \"object\",",
+                  "        \"properties\": {",
+                  "          \"checkin\": {",
+                  "            \"type\": \"string\",",
+                  "            \"format\": \"date\"",
+                  "          },",
+                  "          \"checkout\": {",
+                  "            \"type\": \"string\",",
+                  "            \"format\": \"date\"",
+                  "          }",
+                  "        },",
+                  "        \"required\": [\"checkin\", \"checkout\"]",
+                  "      },",
+                  "      \"additionalneeds\": {",
+                  "        \"type\": \"string\"",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"firstname\", \"lastname\", \"totalprice\", \"depositpaid\", \"bookingdates\", \"additionalneeds\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Campos da Resposta com Valores Corretos\", function(){",
+                  "",
+                  "    pm.expect(responseJSON.firstname).to.eql(pm.environment.get(\"firstName\"));",
+                  "    pm.expect(responseJSON.lastname).to.eql(pm.environment.get(\"lastName\"));",
+                  "    pm.expect(responseJSON.totalprice).to.eql(Number(pm.iterationData.get(\"updatedTotal\")));",
+                  "    pm.expect(responseJSON.depositpaid).to.eql(pm.iterationData.get(\"depositPaid\"));",
+                  "    pm.expect(responseJSON.bookingdates.checkin).to.eql(pm.iterationData.get(\"checkin\"));",
+                  "    pm.expect(responseJSON.bookingdates.checkout).to.eql(pm.iterationData.get(\"checkout\"));",
+                  "    pm.expect(responseJSON.additionalneeds).to.eql(pm.iterationData.get(\"updatedNeeds\"));",
+                  "",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {
+              "accept": true
+            }
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar reserva parcial",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"firstname\": {",
+                  "        \"type\": \"string\"",
+                  "      },",
+                  "      \"lastname\": {",
+                  "        \"type\": \"string\"",
+                  "      },",
+                  "      \"totalprice\": {",
+                  "        \"type\": \"integer\"",
+                  "      },",
+                  "      \"depositpaid\": {",
+                  "        \"type\": \"boolean\"",
+                  "      },",
+                  "      \"bookingdates\": {",
+                  "        \"type\": \"object\",",
+                  "        \"properties\": {",
+                  "          \"checkin\": {",
+                  "            \"type\": \"string\",",
+                  "            \"format\": \"date\"",
+                  "          },",
+                  "          \"checkout\": {",
+                  "            \"type\": \"string\",",
+                  "            \"format\": \"date\"",
+                  "          }",
+                  "        },",
+                  "        \"required\": [\"checkin\", \"checkout\"]",
+                  "      },",
+                  "      \"additionalneeds\": {",
+                  "        \"type\": \"string\"",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"firstname\", \"lastname\", \"totalprice\", \"depositpaid\", \"bookingdates\", \"additionalneeds\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Campos da Resposta com Valores Corretos\", function(){",
+                  "",
+                  "    pm.expect(responseJSON.firstname).to.eql(pm.environment.get(\"firstName\"));",
+                  "    pm.expect(responseJSON.lastname).to.eql(pm.environment.get(\"lastName\"));",
+                  "    pm.expect(responseJSON.totalprice).to.eql(Number(pm.iterationData.get(\"updatedTotal\")));",
+                  "    pm.expect(responseJSON.depositpaid).to.eql(pm.iterationData.get(\"updatedDepositPaid\"));",
+                  "    pm.expect(responseJSON.bookingdates.checkin).to.eql(pm.iterationData.get(\"checkin\"));",
+                  "    pm.expect(responseJSON.bookingdates.checkout).to.eql(pm.iterationData.get(\"checkout\"));",
+                  "    pm.expect(responseJSON.additionalneeds).to.eql(pm.iterationData.get(\"updatedNeeds\"));",
+                  "",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {
+              "accept": true,
+              "content-type": true
+            }
+          },
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{authToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"depositpaid\": {{updatedDepositPaid}}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validar atualização parcial",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"object\",",
+                  "    \"properties\": {",
+                  "      \"firstname\": {",
+                  "        \"type\": \"string\"",
+                  "      },",
+                  "      \"lastname\": {",
+                  "        \"type\": \"string\"",
+                  "      },",
+                  "      \"totalprice\": {",
+                  "        \"type\": \"integer\"",
+                  "      },",
+                  "      \"depositpaid\": {",
+                  "        \"type\": \"boolean\"",
+                  "      },",
+                  "      \"bookingdates\": {",
+                  "        \"type\": \"object\",",
+                  "        \"properties\": {",
+                  "          \"checkin\": {",
+                  "            \"type\": \"string\",",
+                  "            \"format\": \"date\"",
+                  "          },",
+                  "          \"checkout\": {",
+                  "            \"type\": \"string\",",
+                  "            \"format\": \"date\"",
+                  "          }",
+                  "        },",
+                  "        \"required\": [\"checkin\", \"checkout\"]",
+                  "      },",
+                  "      \"additionalneeds\": {",
+                  "        \"type\": \"string\"",
+                  "      }",
+                  "    },",
+                  "    \"required\": [\"firstname\", \"lastname\", \"totalprice\", \"depositpaid\", \"bookingdates\", \"additionalneeds\"]",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Campos da Resposta com Valores Corretos\", function(){",
+                  "",
+                  "    pm.expect(responseJSON.firstname).to.eql(pm.environment.get(\"firstName\"));",
+                  "    pm.expect(responseJSON.lastname).to.eql(pm.environment.get(\"lastName\"));",
+                  "    pm.expect(responseJSON.totalprice).to.eql(pm.iterationData.get(\"updatedTotal\"));",
+                  "    pm.expect(responseJSON.depositpaid).to.eql(pm.iterationData.get(\"updatedDepositPaid\"));",
+                  "    pm.expect(responseJSON.bookingdates.checkin).to.eql(pm.iterationData.get(\"checkin\"));",
+                  "    pm.expect(responseJSON.bookingdates.checkout).to.eql(pm.iterationData.get(\"checkout\"));",
+                  "    pm.expect(responseJSON.additionalneeds).to.eql(pm.iterationData.get(\"updatedNeeds\"));",
+                  "",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {
+              "accept": true
+            }
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar reservas por firstname",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"array\",",
+                  "    \"items\": {",
+                  "      \"type\": \"object\",",
+                  "      \"properties\": {",
+                  "        \"bookingid\": {",
+                  "          \"type\": \"integer\",",
+                  "          \"minimum\": 1",
+                  "        }",
+                  "      },",
+                  "      \"required\": [\"bookingid\"]",
+                  "    }",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Lista de Reservas Não Está Vazia\", function(){",
+                  "",
+                  "    pm.expect(responseJSON.length).to.be.above(0);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Reserva com ID Correto\", function(){",
+                  "",
+                  "    const bookingId = Number(pm.environment.get(\"bookingId\"));",
+                  "",
+                  "    const bookingResult = responseJSON.some(booking => booking.bookingid === bookingId);",
+                  "",
+                  "    pm.expect(bookingResult).to.be.true;",
+                  "",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {
+              "accept": true
+            }
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking?firstname={{firstName}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ],
+              "query": [
+                {
+                  "key": "firstname",
+                  "value": "{{firstName}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar reservas por lastname",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"array\",",
+                  "    \"items\": {",
+                  "      \"type\": \"object\",",
+                  "      \"properties\": {",
+                  "        \"bookingid\": {",
+                  "          \"type\": \"integer\",",
+                  "          \"minimum\": 1",
+                  "        }",
+                  "      },",
+                  "      \"required\": [\"bookingid\"]",
+                  "    }",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Lista de Reservas Não Está Vazia\", function(){",
+                  "",
+                  "    pm.expect(responseJSON.length).to.be.above(0);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Reserva com ID Correto\", function(){",
+                  "",
+                  "    const bookingId = Number(pm.environment.get(\"bookingId\"));",
+                  "",
+                  "    const bookingResult = responseJSON.some(booking => booking.bookingid === bookingId);",
+                  "",
+                  "    pm.expect(bookingResult).to.be.true;",
+                  "",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {
+              "accept": true
+            }
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking?lastname={{lastName}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ],
+              "query": [
+                {
+                  "key": "lastname",
+                  "value": "{{lastName}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar reservas por firstname + lastname",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJSON = pm.response.json();",
+                  "",
+                  "const schema = {",
+                  "    \"type\": \"array\",",
+                  "    \"items\": {",
+                  "      \"type\": \"object\",",
+                  "      \"properties\": {",
+                  "        \"bookingid\": {",
+                  "          \"type\": \"integer\",",
+                  "          \"minimum\": 1",
+                  "        }",
+                  "      },",
+                  "      \"required\": [\"bookingid\"]",
+                  "    }",
+                  "};",
+                  "",
+                  "pm.test(\"Status Code é 200 OK\", function(){",
+                  "",
+                  "    pm.response.to.have.status(200);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 3s\", function(){",
+                  "",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Lista de Reservas Não Está Vazia\", function(){",
+                  "",
+                  "    pm.expect(responseJSON.length).to.be.above(0);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Schema Válido\", function(){",
+                  "",
+                  "    pm.response.to.have.jsonSchema(schema);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Reserva com ID Correto\", function(){",
+                  "",
+                  "    const bookingId = Number(pm.environment.get(\"bookingId\"));",
+                  "",
+                  "    const bookingResult = responseJSON.some(booking => booking.bookingid === bookingId);",
+                  "",
+                  "    pm.expect(bookingResult).to.be.true;",
+                  "",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {
+              "accept": true
+            }
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking?firstname={{firstName}}&lastname={{lastName}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ],
+              "query": [
+                {
+                  "key": "firstname",
+                  "value": "{{firstName}}"
+                },
+                {
+                  "key": "lastname",
+                  "value": "{{lastName}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Excluir reserva",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// API retorna status 201 Created para exclusão da reserva",
+                  "",
+                  "pm.test(\"Status Code é 201\", function(){",
+                  "",
+                  "\tpm.response.to.have.status(201);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "\tpm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Mensagem de Sucesso Retornada\", function(){",
+                  "",
+                  "    pm.expect(pm.response.text()).to.eql(\"Created\");",
+                  "",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {
+              "accept": true
+            }
+          },
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "token={{authToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validar reserva excluída",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status Code é 404\", function(){",
+                  "",
+                  "\tpm.response.to.have.status(404);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Tempo de Resposta é Menor que 2s\", function(){",
+                  "",
+                  "\tpm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"Mensagem Not Found Retornada\", function(){",
+                  "",
+                  "    pm.expect(pm.response.text()).to.eql(\"Not Found\");",
+                  "",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {
+              "accept": true
+            }
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "event": [
